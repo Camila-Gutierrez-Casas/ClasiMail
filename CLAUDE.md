@@ -1,8 +1,14 @@
-# CLAUDE.md — ClasiMail
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# ClasiMail
 
 Aplicativo web que clasifica en categorías los correos de cuentas Microsoft (Outlook / Hotmail / Microsoft 365) con Machine Learning (TF-IDF + regresión logística), con chatbot de consulta por reglas. Proyecto de grado, Universidad de Cundinamarca, extensión Facatativá.
 
 Stack: **FastAPI (Python 3.11+) · React (Vite, Node 18+) · PostgreSQL (Docker) · SQLAlchemy · Pydantic · scikit-learn · joblib · Microsoft Graph · Microsoft Entra ID (OAuth 2.0)**.
+
+**Estado actual (2026-12-02):** el repo solo tiene documentación (`docs/`), `README.md` y `.claude/settings.json`. Todavía no existen `backend/`, `frontend/`, `docker-compose.yml` ni `docs/PROGRESO.md`: lo descrito en las secciones 4 y 7 es el diseño objetivo, no código existente. Crear `docs/PROGRESO.md` con la primera sección terminada.
 
 ---
 
@@ -84,7 +90,7 @@ Los documentos se contradicen en varios puntos. Estas son las decisiones adoptad
 |---|---|---|
 | Categorías | `trabajo`, `educacion`, `urgente`, `salud`, `spam`, `otros` (6, fijas) | MCTr008 v1_1 (más reciente), artículo y manual. "Estudiante" y "Personal" quedan descartadas. |
 | Cuentas Microsoft por usuario | De 1 a **3** | HU02 y alcance de requerimientos. |
-| Login de la app | Usuario propio (correo + contraseña con hash) + JWT HS256 | MER, manual y casos de uso. OAuth de Microsoft **solo** para vincular cuentas de correo. |
+| Login de la app | Usuario propio (correo + contraseña con hash) + JWT HS256 | MER, manual y casos de uso. OAuth de Microsoft **solo** para vincular cuentas de correo (aunque HU01 diga "iniciar sesión con Microsoft"). |
 | Scopes de Graph | `Mail.Read`, `User.Read`, `offline_access` | Manual de instalación. |
 | Tokens Microsoft | Cifrados en BD, con refresh token | RNF de seguridad. El MER guarda `access_token` en texto plano: no repetirlo. |
 | Umbral de confianza | `confidence < 0.30` ⇒ categoría `otros` | Diagrama de actividades de sincronización. |
@@ -154,21 +160,25 @@ React (Vite :5173) ──HTTP/JSON──> FastAPI (:8000, prefijo /api/v1) ─�
 
 ---
 
-## 7. Comandos (se completarán al crear el código)
+## 7. Comandos (previstos; verificar y actualizar al crear el código)
 
 ```powershell
 # Backend
 cd backend; python -m venv venv; .\venv\Scripts\activate; pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
+pytest                                  # todos los tests
+pytest tests/test_x.py::test_y          # un solo test
 
 # Frontend
 cd frontend; npm install; npm run dev
+npx vitest run                          # todos los tests
+npx vitest run src/x.test.jsx -t "nombre"   # un solo test
 
 # Base de datos
 docker compose up -d db
 ```
 
-Actualizar esta sección cuando cambie la estructura real del repo.
+Lint aún sin definir (elegirlo con la primera sección de código y añadir el comando aquí). Actualizar esta sección cuando cambie la estructura real del repo.
 
 ---
 
