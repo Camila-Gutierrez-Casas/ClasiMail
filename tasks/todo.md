@@ -13,7 +13,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 
 ## T01: Spike de dependencias en Windows
 **Fase:** 1 · **Tamaño:** S · **Depende de:** Ninguna · **Spec:** §8
-**Descripción:** Crear el venv con Python 3.11+ (3.12 disponible) y un `requirements.txt` con todo el backend de SPEC §8 (FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, psycopg, scikit-learn, joblib, httpx, PyJWT, bcrypt, cryptography, pytest, pytest-cov, ruff). Un test importa cada librería y entrena una `LogisticRegression` mínima. El Control de aplicaciones de Windows ya bloqueó las DLL de pandas; este spike detecta pronto cualquier otro bloqueo.
+**Descripción:** Crear el venv con Python 3.11+ (3.12 disponible) y un `requirements.txt` con todo el backend de SPEC §8 (FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, psycopg, scikit-learn, joblib, httpx, PyJWT, bcrypt, cryptography, python-dotenv, pytest, pytest-cov, ruff). Un test importa cada librería y entrena una `LogisticRegression` mínima. El Control de aplicaciones de Windows ya bloqueó las DLL de pandas; este spike detecta pronto cualquier otro bloqueo.
 **Criterios de aceptación:**
 - [ ] `pip install -r requirements.txt` termina sin errores en el venv.
 - [ ] Todas las librerías de SPEC §8 se importan sin que Windows bloquee ninguna DLL.
@@ -27,21 +27,21 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 
 ## T02: Esqueleto backend
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T01 · **Spec:** §3 (preámbulo), §7 (CORS), §9, §10
-**Descripción:** `app/main.py` con `GET /api/v1/health`, CORS solo al origen de `FRONTEND_URL`, y `app/config.py`. Decisión de configuración: `os.environ` con un `dataclass` pequeño y los nombres de SPEC §9, porque `pydantic-settings` no está en SPEC §8 (requiere aprobación, SPEC §14) y `BaseSettings` no viene en Pydantic v2. `pyproject.toml` con ruff y pytest; `.env.example` solo con nombres.
+**Descripción:** `app/main.py` con `GET /api/v1/health`, CORS solo al origen de `FRONTEND_URL`, y `app/config.py`. Decisión de configuración: `os.environ` con un `dataclass` pequeño y los nombres de SPEC §9; `python-dotenv` carga el `.env` único de la raíz del repo (`load_dotenv(find_dotenv())`), que también usa Docker Compose. `pyproject.toml` con ruff y pytest; `.env.example` en la raíz solo con nombres; `.gitignore` en la raíz (no existe todavía).
 **Criterios de aceptación:**
 - [ ] `GET /api/v1/health` devuelve 200 con `{"status": "ok"}`.
 - [ ] CORS permite solo el origen de `FRONTEND_URL` (SPEC §7: test de cabeceras).
-- [ ] `.env.example` lista todos los nombres de SPEC §9 sin valores reales.
-- [ ] `ruff check .` pasa.
+- [ ] `.env.example` (raíz) lista todos los nombres de SPEC §9 sin valores reales; los tests no dependen de un `.env` real (fijan sus propios valores de prueba).
+- [ ] `.gitignore` excluye `venv/`, `node_modules/`, `.env` y `.env.*` (salvo `.env.example`), `__pycache__/`, `backend/app/ml/artifacts/`, `dist/` y `.coverage`.
 **Verificación:**
 - [ ] `pytest tests/test_health.py`
 - [ ] `ruff check .`
 - [ ] Comprobación manual: `uvicorn app.main:app --port 8000` y abrir `/api/v1/health`.
-**Archivos probables:** `backend/app/main.py`, `backend/app/config.py`, `backend/pyproject.toml`, `backend/.env.example`, `backend/tests/test_health.py`
+**Archivos probables:** `backend/app/main.py`, `backend/app/config.py`, `backend/pyproject.toml`, `.env.example`, `.gitignore`, `backend/tests/test_health.py`
 
 ## T03: Base de datos
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T02 · **Spec:** §8, §13
-**Descripción:** `docker-compose.yml` con el servicio `db` (PostgreSQL 16), `app/db.py` (engine, `SessionLocal`, `get_db`, `Base`), Alembic inicializado y `tests/conftest.py` que usa la base `clasimail_test` con transacción y rollback por test.
+**Descripción:** `docker-compose.yml` con el servicio `db` (PostgreSQL 16, credenciales `POSTGRES_*` del `.env` raíz), `app/db.py` (engine, `SessionLocal`, `get_db`, `Base`), Alembic inicializado (lee `DATABASE_URL` de `config.py`) y `tests/conftest.py` que usa la base `clasimail_test` (misma URL que `DATABASE_URL` cambiando el nombre de la base; se crea si no existe) con transacción y rollback por test.
 **Criterios de aceptación:**
 - [ ] `docker compose up -d db` levanta PostgreSQL 16.
 - [ ] `alembic upgrade head` corre sin errores (aún sin tablas).
@@ -55,7 +55,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 
 ## T04: Esqueleto frontend
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T02 · **Spec:** §6, §8, §10
-**Descripción:** Vite + React + React Router en `frontend/`, `src/api/client.js` (fetch con `VITE_API_URL` y token de `sessionStorage`), ESLint, Vitest + Testing Library y una página que muestra el estado de `/health` con su test (API simulada).
+**Descripción:** Vite + React + React Router en `frontend/`, `src/api/client.js` (fetch con `VITE_API_URL`, por defecto `http://localhost:8000/api/v1`, y token de `sessionStorage`), ESLint, Vitest + Testing Library y una página que muestra el estado de `/health` con su test (API simulada).
 **Criterios de aceptación:**
 - [ ] `npm run dev` sirve la app en :5173 y muestra el estado de `/health`.
 - [ ] `client.js` toma la URL de `VITE_API_URL` y añade `Authorization: Bearer` si hay token.
@@ -128,7 +128,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 - [ ] `npx vitest run src/pages/Login.test.jsx src/pages/Register.test.jsx`
 - [ ] `npm run lint`
 - [ ] Comprobación manual: registrarse, entrar y salir.
-**Archivos probables:** `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.test.jsx`, `frontend/src/pages/Register.test.jsx`
+**Archivos probables:** `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.test.jsx`, `frontend/src/pages/Register.test.jsx`, y los placeholders `UserDashboard.jsx`, `SecretariaDashboard.jsx`, `AdminDashboard.jsx` en `frontend/src/pages/` (los rellenan T16, T33 y T34)
 
 ## ✔ Checkpoint fase 2: auth
 - [ ] Todos los tests y lint pasan
@@ -140,7 +140,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 ## Fase 3 — classifier (rama `feat/fase-03-classifier`)
 
 ## T09: Dataset sintético, categorías y GET /categories
-**Fase:** 3 · **Tamaño:** S · **Depende de:** T02 · **Spec:** §3.2, §18 punto 1
+**Fase:** 3 · **Tamaño:** S · **Depende de:** T02, T07 (el endpoint exige JWT) · **Spec:** §3.2, §18 punto 1
 **Descripción:** `backend/data/base_dataset.csv` (`subject, body, category`) sintético en español, sin datos reales, con al menos 30 ejemplos variados por categoría. Constante única de categorías en `app/ml/categories.py` y `GET /categories`.
 **Criterios de aceptación:**
 - [ ] El CSV tiene al menos 30 filas por cada una de las 6 categorías y ninguna fila vacía.
@@ -167,7 +167,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 
 ## T11: Classifier
 **Fase:** 3 · **Tamaño:** M · **Depende de:** T09, T10 · **Spec:** §3.2
-**Descripción:** `Classifier`: entrena desde CSV (TF-IDF + `LogisticRegression`), guarda `model.joblib`, `vectorizer.joblib` y `metrics.json` en `backend/app/ml/artifacts/` (fuera de git), `load_model_and_vectorizer`, `ensure_model_artifacts`, `classify_email` con umbral 0.30 y carga al arrancar en `lifespan`. Se prueba con un fixture mínimo. Anotar en `docs/PROGRESO.md` la accuracy obtenida con el CSV base.
+**Descripción:** `Classifier`: entrena desde CSV (TF-IDF + `LogisticRegression`), guarda `model.joblib`, `vectorizer.joblib` y `metrics.json` en `backend/app/ml/artifacts/` (fuera de git), `load_model_and_vectorizer`, `ensure_model_artifacts`, `classify_email` con umbral 0.30 y carga al arrancar en `lifespan`. El directorio de artefactos y el CSV se reciben por parámetro (por defecto los de SPEC §3.2), para que los tests usen `tmp_path` y nunca pisen los artefactos reales. Se prueba con un fixture mínimo. Anotar en `docs/PROGRESO.md` la accuracy obtenida con el CSV base.
 **Criterios de aceptación:**
 - [ ] `classify_email` devuelve una categoría de las 6 y una confianza en [0, 1].
 - [ ] Con confianza < 0.30 devuelve `otros`; con 0.30 exacto conserva la predicha (SPEC §3.2).
@@ -176,8 +176,8 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Verificación:**
 - [ ] `pytest tests/test_classifier.py`
 - [ ] `ruff check .`
-- [ ] Comprobación manual: arrancar la app y ver que crea `artifacts/`; confirmar que `.gitignore` los excluye.
-**Archivos probables:** `backend/app/ml/classifier.py`, `backend/app/main.py`, `backend/.gitignore`, `backend/tests/test_classifier.py`, `backend/tests/fixtures/mini_dataset.csv`
+- [ ] Comprobación manual: arrancar la app y ver que crea `artifacts/`; `git status` no los muestra (los excluye el `.gitignore` raíz de T02).
+**Archivos probables:** `backend/app/ml/classifier.py`, `backend/app/main.py`, `backend/tests/test_classifier.py`, `backend/tests/fixtures/mini_dataset.csv`
 
 ## T12: Modelo emails y POST /emails/classify
 **Fase:** 3 · **Tamaño:** M · **Depende de:** T11, T07, T03 · **Spec:** §3.5, §4, §5
@@ -190,7 +190,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Verificación:**
 - [ ] `pytest tests/test_emails_classify.py`
 - [ ] `ruff check .`
-**Archivos probables:** `backend/app/models/email.py`, `backend/app/services/email_service.py`, `backend/app/routers/emails.py`, `backend/alembic/versions/<rev>_emails.py`, `backend/tests/test_emails_classify.py`
+**Archivos probables:** `backend/app/models/email.py`, `backend/app/schemas/email.py` (`EmailClassifyIn`, `EmailOut`, `EmailClassifyResponse`), `backend/app/services/email_service.py`, `backend/app/routers/emails.py`, `backend/alembic/versions/<rev>_emails.py`, `backend/tests/test_emails_classify.py`
 
 ## ✔ Checkpoint fase 3: classifier
 - [ ] Todos los tests y lint pasan
@@ -238,7 +238,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Verificación:**
 - [ ] `pytest tests/test_accounts.py`
 - [ ] `ruff check .`
-**Archivos probables:** `backend/app/routers/microsoft.py`, `backend/app/routers/accounts.py`, `backend/app/services/account_service.py`, `backend/app/schemas/account.py`, `backend/tests/test_accounts.py`
+**Archivos probables:** `backend/app/routers/microsoft.py`, `backend/app/routers/accounts.py`, `backend/app/services/account_service.py`, `backend/app/schemas/account.py`, `backend/tests/test_accounts.py`, `backend/tests/fakes.py` (fake de `MicrosoftGraphService`; T19 lo amplía)
 
 ## T16: Frontend panel de cuentas
 **Fase:** 4 · **Tamaño:** M · **Depende de:** T15, T08 · **Spec:** §6, §3.3
@@ -397,7 +397,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 ## Fase 7 — chatbot (rama `feat/fase-07-chatbot`)
 
 ## T26: Parser puro del chatbot
-**Fase:** 7 · **Tamaño:** M · **Depende de:** T02 · **Spec:** §3.6
+**Fase:** 7 · **Tamaño:** M · **Depende de:** T09 (constante de categorías) · **Spec:** §3.6
 **Descripción:** Función pura `parse_query(query, today)`: normaliza (minúsculas, sin tildes), detecta intención (`count`, `help`, `search`) y filtros (categoría con prioridad sobre remitente, remitente, fechas relativas y absolutas, adjuntos, texto libre). Recibe "hoy" por parámetro.
 **Criterios de aceptación:**
 - [ ] Las 5 filas de la tabla de ejemplos de SPEC §3.6 producen el `intent` y los filtros indicados (hoy = 2026-12-02).

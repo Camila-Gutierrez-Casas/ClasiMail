@@ -14,10 +14,11 @@ ClasiMail clasifica en 6 categorías los correos de hasta 3 cuentas Microsoft po
 4. **Graph y OAuth con `httpx`, sin MSAL (SPEC §8).** Los tests de `MicrosoftGraphService` usan `httpx.MockTransport`; los tests de endpoints usan un fake de `MicrosoftGraphService` inyectado con `app.dependency_overrides` (SPEC §13). Sin dependencias extra y sin llamadas reales a Microsoft.
 5. **Categorías en una constante única** (`app/ml/categories.py`), expuesta por `GET /categories` y usada para validar (SPEC §7 Modularidad, §12).
 6. **Modelo cargado una vez al arrancar** (evento `lifespan` de FastAPI) y recargado en memoria tras reentrenar, sin reiniciar (SPEC §3.7).
-7. **Configuración con `os.environ` y un dataclass pequeño** en `app/config.py`, con los nombres de SPEC §9. `pydantic-settings` no está en la tabla de SPEC §8 y añadirlo exige aprobación (SPEC §14); en Pydantic v2 `BaseSettings` ya no viene incluido. Es lo más simple y no suma dependencias.
+7. **Configuración con `os.environ` y un dataclass pequeño** en `app/config.py`, con los nombres de SPEC §9, y `python-dotenv` para cargar el `.env` único de la raíz (el mismo que usa Docker Compose). Sin `pydantic-settings`. Los tests fijan sus propios valores y no dependen de un `.env` real.
 8. **Capas delgadas (SPEC §12).** Routers validan y delegan; la lógica vive en `services`; modelos sin lógica; schemas Pydantic v2 según SPEC §5.
 9. **Pruebas contra PostgreSQL real** (`clasimail_test`, Docker) con transacción y rollback por test (SPEC §13). El clasificador se prueba con un dataset mínimo de fixture, no con el CSV base.
 10. **Privacidad por diseño.** Secretaria y admin solo reciben conteos (SPEC §3.8); `event_logs` nunca guarda cuerpos de correo (SPEC §3.9); la app no escribe en el buzón (SPEC §14).
+11. **`.gitignore` en la raíz desde T02** (hoy no existe): `venv/`, `node_modules/`, `.env*` salvo `.env.example`, artefactos del modelo, `__pycache__/`.
 
 ## Fases y ramas
 
@@ -121,9 +122,9 @@ T01 → T02 → T03 → T05 → T06 → T07 → T08
         │     │                 │      └→ (T08 también necesita T04)
         │     └→ T13 (necesita T05)
         ├→ T04 → T08
-        ├→ T09 → T11 (T10 en paralelo) → T12 (necesita T03, T07)
-        ├→ T14 ─┐
-        └→ T26  │
+        ├→ T09 (necesita T07) → T11 (T10 en paralelo) → T12 (necesita T03, T07)
+        │    └→ T26
+        └→ T14
 T13 + T14 + T07 → T15 → T16 (necesita T08)
 T05 → T17 ; T14 → T18
 T12 + T15 + T17 + T18 → T19 → T20 (necesita T16) ; T19 → T21
