@@ -40,7 +40,15 @@ Invocar la skill **`ponytail`** en toda tarea de código (escribir, corregir, re
 - Sí se pueden referenciar por **nombre** en el código (`settings.DATABASE_URL`) y documentar en `.env.example` sin valores reales.
 - Si hace falta un valor, pedírselo a la usuaria.
 
-### 1.5 Otras normas
+### 1.5 Commit al terminar cada sección de una fase
+- **Siempre** hacer commit al terminar una sección de una fase. No hace falta pedir permiso para ese commit.
+- El commit debe incluir solo el trabajo de esa sección, con un mensaje en español que diga qué se terminó.
+- Antes de commitear, comprobar que los tests y el lint pasan. Si fallan, arreglarlo primero o avisar a la usuaria.
+- Nunca commitear directamente en `main`: trabajar en una rama de la fase.
+- No hacer `push` sin que la usuaria lo pida.
+- Registrar la sección terminada en `docs/PROGRESO.md` dentro del mismo commit.
+
+### 1.6 Otras normas
 - Idioma: documentación, commits y mensajes de UI en español; identificadores de código en inglés (como en los diagramas).
 - No copiar datos personales de `docs/` (cédulas, códigos de estudiante, correos de personas) a código, commits o documentación.
 - No commitear secretos, tokens, `.env`, modelos `.joblib` grandes ni datasets con correos reales.
