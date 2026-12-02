@@ -63,7 +63,9 @@ Invocar la skill **`ponytail`** en toda tarea de código (escribir, corregir, re
 
 ## 2. Documentación de referencia (fuente de verdad del diseño)
 
-Leer siempre la versión `.md` en `docs/md/` (delegar a Haiku).
+**`docs/SPEC.md` es la especificación aprobada y la fuente de verdad del V1** (módulos, endpoints, modelo de datos, criterios de aceptación, pruebas y decisiones). Ante cualquier duda, prima sobre los documentos de abajo. Cambios: con una delta spec `docs/SPEC-<cambio>.md`.
+
+Para el resto, leer siempre la versión `.md` en `docs/md/` (delegar a Haiku).
 
 | Documento | Para qué sirve |
 |---|---|
