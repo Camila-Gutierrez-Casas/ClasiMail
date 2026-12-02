@@ -591,6 +591,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 ## Definición de terminado (toda tarea)
 - [ ] Tests y lint en verde (`pytest`, `ruff check .`, `npx vitest run`, `npm run lint` según corresponda).
 - [ ] Criterios de aceptación cumplidos.
+- [ ] Revisión de un agente Opus con contexto nuevo: **APROBADA** antes del commit (CLAUDE.md §1.6).
 - [ ] Commit en la rama de la fase, con mensaje en español que diga qué se terminó.
 - [ ] Línea en `docs/PROGRESO.md` dentro del mismo commit.
 - [ ] Skill `ponytail` aplicada: el cambio más pequeño que resuelve la tarea.
