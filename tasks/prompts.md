@@ -18,6 +18,7 @@ Rama: crea feat/fase-01-fundaciones desde docs/spec (o desde main si docs/spec y
 Orden: T01 primero y sola. Es un spike: instala las dependencias de SPEC §8 en un venv con el Python de $env:LOCALAPPDATA\Programs\Python\Python312 y comprueba que el Control de aplicaciones de Windows no bloquea ninguna DLL (ya bloqueó las de pandas). Si algo se bloquea, detente, explícame qué falló y propón pasar el backend a Docker antes de seguir. Si todo pasa: T02 → T03, y T04 en paralelo con T03.
 
 Por cada tarea: cumple sus criterios de aceptación, ejecuta su verificación, y haz un commit propio en español con su línea en docs/PROGRESO.md. No leas .env ni variables de entorno; si necesitas un valor, pídemelo. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 1 de tasks/todo.md en verde; márcalo en tasks/todo.md y tasks/plan.md y dame un resumen con lo que debo probar yo.
 ```
@@ -34,6 +35,7 @@ Rama: feat/fase-02-auth desde la rama de la fase 1 (o main si ya está fusionada
 Orden: T05 → T06 → T07; T08 (frontend) cuando T07 tenga fijado el contrato de login (puede ir en paralelo con el final de T07).
 
 Por cada tarea: criterios de aceptación, verificación, commit propio en español y línea en docs/PROGRESO.md. Las cuentas admin/secretaria salen del seed con variables SEED_*: no leas .env; si necesito poner valores, dímelo. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 2 (registro y login desde la UI; admin y secretaria del seed entran a su dashboard). Márcalo en tasks/ y dime qué probar.
 ```
@@ -52,6 +54,7 @@ Orden: T09 y T10 en paralelo → T11 → T12.
 - T11: los tests usan tmp_path para los artefactos; nunca commitees .joblib. Anota en PROGRESO la accuracy de test obtenida; si baja de 0.70, amplía el dataset antes de cerrar la tarea.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 3 (POST /emails/classify devuelve categoría, confianza y model_version). Márcalo en tasks/ y dime qué probar.
 ```
@@ -71,6 +74,7 @@ Orden: T13 y T14 en paralelo → T15 → T16 (T16 puede empezar con la API simul
 - Tests con httpx.MockTransport y el fake de tests/fakes.py: ninguna llamada real a Microsoft.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Para el checkpoint necesito registrar la app en Entra ID: dame los pasos exactos (tipo de cuenta, redirect URI http://localhost:8000/api/v1/microsoft/callback, permisos delegados) y los nombres de variables que debo poner en .env. Terminado = checkpoint de la fase 4 (vincular y desvincular una cuenta real).
 ```
@@ -90,6 +94,7 @@ Orden: T17 y T18 en paralelo → T19 → T20 y T21 en paralelo.
 - event_logs nunca guarda asunto ni cuerpo.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO (incluye el tiempo medido en T21). No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 5 (sincronizar un rango real con mi cuenta y que repetir no duplique). Márcalo en tasks/ y dime qué probar.
 ```
@@ -108,6 +113,7 @@ Orden: T22 → T23; T24 en paralelo con T23 cuando el contrato de GET /emails es
 - Un usuario nunca ve ni corrige correos de otro (404).
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 6 (vincular → sincronizar → carpetas → filtrar → detalle → corregir). Márcalo en tasks/ y dime qué probar.
 ```
@@ -127,6 +133,7 @@ Orden: T26 → T27 → T28 (T28 puede empezar con la API simulada).
 - Los 5 ejemplos de la tabla de SPEC §3.6 son tests obligatorios.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 7 (los 5 ejemplos responden bien desde la UI). Márcalo en tasks/ y dime qué probar.
 ```
@@ -147,6 +154,7 @@ Orden: T29 → T30.
 - Los tests usan tmp_path: nunca pisan los artefactos reales.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 8 (el admin reentrena por API y model_version cambia). Márcalo en tasks/ y dime qué probar.
 ```
@@ -166,6 +174,7 @@ Orden: T31 y T32 en paralelo → T33 → T34.
 - El botón de reentrenar solo existe para admin.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint de la fase 9 (la secretaria ve métricas; el admin reentrena y ve el nuevo model_version). Márcalo en tasks/ y dime qué probar.
 ```
@@ -185,6 +194,7 @@ Orden: T35 y T36 en paralelo → T37.
 - T37: NO toques CI ni SonarCloud sin preguntarme primero; cuando te dé permiso, dime qué secretos debo configurar yo en GitHub/SonarCloud.
 
 Por cada tarea: criterios, verificación, commit propio en español y línea en PROGRESO. No leas .env. No hagas push.
+Antes de cada commit, lanza un agente Opus con contexto nuevo que revise la tarea (CLAUDE.md §1.6); solo commitea cuando responda APROBADA.
 
 Terminado = checkpoint final de tasks/todo.md (criterios de éxito V1 de SPEC §15). Dame el estado final y qué falta, si algo.
 ```
