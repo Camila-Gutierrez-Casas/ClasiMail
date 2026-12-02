@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Bash(env)",
+      "Bash(env *)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Bash(set)",
+      "Bash(export -p)",
+      "Bash(cat *.env*)",
+      "Bash(cat */.env*)",
+      "Bash(source *.env*)",
+      "PowerShell(Get-ChildItem env:*)",
+      "PowerShell(Get-ChildItem Env:*)",
+      "PowerShell(gci env:*)",
+      "PowerShell(ls env:*)",
+      "PowerShell(dir env:*)",
+      "PowerShell(Get-Item env:*)",
+      "PowerShell(Get-Content *.env*)",
+      "PowerShell(cat *.env*)",
+      "PowerShell(type *.env*)",
+      "PowerShell([Environment]::GetEnvironmentVariables*)"
+    ]
+  }
+}
