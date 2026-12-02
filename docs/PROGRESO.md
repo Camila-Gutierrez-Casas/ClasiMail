@@ -5,8 +5,10 @@
 
 - **2026-12-02 · Fase 0 — Plan.** `tasks/plan.md` (10 fases, ramas, riesgos) y `tasks/todo.md` (37 tareas T01–T37 con criterios, verificación y checkpoints).
 
+- **2026-12-02 · Fase 1 — T01 Spike de dependencias.** `backend/requirements.txt` con versiones fijadas de SPEC §8 y `backend/tests/test_imports.py`. Python 3.12.10 en venv: todo instala e importa sin bloqueos del Control de aplicaciones de Windows; TF-IDF + LogisticRegression entrena y predice. El backend sigue en local (no hace falta Docker para la API). Se añade `uvicorn[standard]` (servidor que usan los comandos de SPEC §11). Aprobada por la revisión Opus.
+
 ## En curso
-- Siguiente: Fase 1, T01 (spike de dependencias en Windows).
+- Siguiente: Fase 1, T02 (esqueleto backend).
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
