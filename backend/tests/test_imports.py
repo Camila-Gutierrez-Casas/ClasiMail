@@ -16,7 +16,12 @@ def test_import(name):
 
 
 def test_tfidf_logreg_predice_clase_valida():
-    textos = ["reunion de trabajo", "informe del proyecto", "oferta gratis ganaste", "premio gratis ya"]
+    textos = [
+        "reunion de trabajo",
+        "informe del proyecto",
+        "oferta gratis ganaste",
+        "premio gratis ya",
+    ]
     clases = ["trabajo", "trabajo", "spam", "spam"]
     vec = TfidfVectorizer()
     modelo = LogisticRegression().fit(vec.fit_transform(textos), clases)

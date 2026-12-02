@@ -191,7 +191,7 @@ npx vitest run src/x.test.jsx -t "nombre"   # un solo test
 docker compose up -d db
 ```
 
-Lint aún sin definir (elegirlo con la primera sección de código y añadir el comando aquí). Actualizar esta sección cuando cambie la estructura real del repo.
+Lint: `ruff check .` (desde `backend/`); el frontend usará `npm run lint` (ESLint). Actualizar esta sección cuando cambie la estructura real del repo.
 
 ---
 

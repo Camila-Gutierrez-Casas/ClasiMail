@@ -7,8 +7,10 @@
 
 - **2026-12-02 · Fase 1 — T01 Spike de dependencias.** `backend/requirements.txt` con versiones fijadas de SPEC §8 y `backend/tests/test_imports.py`. Python 3.12.10 en venv: todo instala e importa sin bloqueos del Control de aplicaciones de Windows; TF-IDF + LogisticRegression entrena y predice. El backend sigue en local (no hace falta Docker para la API). Se añade `uvicorn[standard]` (servidor que usan los comandos de SPEC §11). Aprobada por la revisión Opus.
 
+- **2026-12-02 · Fase 1 — T02 Esqueleto backend.** App FastAPI con CORS restringido a `FRONTEND_URL` y `GET /api/v1/health`; `app/config.py` lee la configuración de variables de entorno (`.env` único en la raíz); config de ruff y pytest y `.gitignore`. Tests de health y CORS. Aprobada por la revisión Opus. Pendiente: `.env.example` lo añade la usuaria a mano (la regla de permisos `Edit(**/.env.*)` impide que Claude lo escriba).
+
 ## En curso
-- Siguiente: Fase 1, T02 (esqueleto backend).
+- Siguiente: Fase 1, T03 (base de datos) y T04 (esqueleto frontend).
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
