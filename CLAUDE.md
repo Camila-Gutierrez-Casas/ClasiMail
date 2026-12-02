@@ -54,7 +54,18 @@ Invocar la skill **`ponytail`** en toda tarea de código (escribir, corregir, re
 - No hacer `push` sin que la usuaria lo pida.
 - Registrar la sección terminada en `docs/PROGRESO.md` dentro del mismo commit.
 
-### 1.6 Otras normas
+### 1.6 Revisión por Opus al terminar cada tarea
+- Al terminar **cada** tarea de `tasks/todo.md`, y **antes** de su commit, lanzar un agente revisor con `Agent` y `model: "opus"`, con contexto nuevo (no un fork).
+- El encargo al revisor incluye: el id de la tarea, sus criterios de aceptación y verificación de `tasks/todo.md`, las secciones de `docs/SPEC.md` que cita y el diff (`git diff`). Debe:
+  1. Ejecutar la verificación de la tarea (tests y lint) y comprobar uno por uno los criterios de aceptación.
+  2. Comprobar que el cambio cumple la SPEC y las normas de este archivo (sin secretos, sin datos personales, sin dependencias no aprobadas).
+  3. Aplicar `ponytail-review` al diff (lógica, seguridad, código sobrante).
+  4. Responder **APROBADA** o **RECHAZADA**, con cada hallazgo en `archivo:línea` y su motivo.
+- Si la rechaza: corregir, volver a lanzar la revisión y repetir hasta que la apruebe. Solo entonces hacer el commit.
+- El revisor solo lee y ejecuta comprobaciones: no edita archivos ni hace commit.
+- Anotar en la línea de `docs/PROGRESO.md` de la tarea que fue aprobada por la revisión Opus.
+
+### 1.7 Otras normas
 - Idioma: documentación, commits y mensajes de UI en español; identificadores de código en inglés (como en los diagramas).
 - No copiar datos personales de `docs/` (cédulas, códigos de estudiante, correos de personas) a código, commits o documentación.
 - No commitear secretos, tokens, `.env`, modelos `.joblib` grandes ni datasets con correos reales.
