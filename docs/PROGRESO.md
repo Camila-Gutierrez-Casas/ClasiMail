@@ -9,8 +9,10 @@
 
 - **2026-12-02 · Fase 1 — T02 Esqueleto backend.** App FastAPI con CORS restringido a `FRONTEND_URL` y `GET /api/v1/health`; `app/config.py` lee la configuración de variables de entorno (`.env` único en la raíz); config de ruff y pytest y `.gitignore`. Tests de health y CORS. Aprobada por la revisión Opus. Pendiente: `.env.example` lo añade la usuaria a mano (la regla de permisos `Edit(**/.env.*)` impide que Claude lo escriba).
 
+- **2026-12-02 · Fase 1 — T04 Esqueleto frontend.** Vite + React 19 + React Router en `frontend/`; `src/api/client.js` (URL de `VITE_API_URL`, token de `sessionStorage`); página `Health` que muestra el estado de `/health` o un error en español; ESLint (la plantilla de Vite traía oxlint y se cambió por ESLint, que es lo aprobado) y Vitest + Testing Library + jsdom. Vite lee el `.env` de la raíz (`envDir`). Aprobada por la revisión Opus (tras un rechazo por el `envDir`).
+
 ## En curso
-- Siguiente: Fase 1, T03 (base de datos) y T04 (esqueleto frontend).
+- Fase 1, T03 (base de datos): código escrito; falta verificarlo contra PostgreSQL en Docker.
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
