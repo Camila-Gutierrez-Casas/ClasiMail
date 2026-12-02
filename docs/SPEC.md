@@ -426,7 +426,7 @@ Sin versiones exactas: se fijan en `requirements.txt` y `package.json` al crear 
 
 | Capa | Tecnologías |
 |---|---|
-| Backend | Python 3.11+, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, psycopg, scikit-learn, joblib, httpx (OAuth y Graph, sin MSAL), PyJWT, bcrypt, cryptography |
+| Backend | Python 3.11+, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, psycopg, scikit-learn, joblib, httpx (OAuth y Graph, sin MSAL), PyJWT, bcrypt, cryptography, python-dotenv (carga el `.env` de la raíz) |
 | Pruebas y lint backend | pytest, pytest-cov, ruff |
 | Frontend | Node 18+, React, Vite, React Router |
 | Pruebas y lint frontend | Vitest, Testing Library, ESLint |
@@ -438,6 +438,7 @@ Añadir una dependencia fuera de esta tabla requiere aprobación (§14). `rechar
 
 | Variable | Uso |
 |---|---|
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Credenciales del contenedor `db` de Docker Compose. |
 | `DATABASE_URL` | Conexión a PostgreSQL. |
 | `JWT_SECRET` | Firma de JWT. |
 | `JWT_EXPIRE_MINUTES` | Vida del JWT. |
@@ -451,7 +452,7 @@ Añadir una dependencia fuera de esta tabla requiere aprobación (§14). `rechar
 | `SEED_SECRETARIA_EMAIL`, `SEED_SECRETARIA_PASSWORD` | Cuenta secretaria del seed. |
 | `VITE_API_URL` | (frontend) URL base de la API. |
 
-Se documentan en `.env.example` sin valores reales. Nadie las lee en sesión (§14).
+Un único `.env` en la raíz del repo (lo leen el backend vía `python-dotenv` y Docker Compose); se documentan en `.env.example`, también en la raíz, sin valores reales. `VITE_API_URL` es opcional (por defecto `http://localhost:8000/api/v1`). Nadie las lee en sesión (§14).
 
 ## 10. Estructura del proyecto
 
