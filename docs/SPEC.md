@@ -432,7 +432,7 @@ Sin versiones exactas: se fijan en `requirements.txt` y `package.json` al crear 
 | Pruebas y lint frontend | Vitest, Testing Library, ESLint |
 | Base de datos | PostgreSQL 16 en Docker Compose |
 
-Añadir una dependencia fuera de esta tabla requiere aprobación (§14). `recharts` queda pendiente de aprobación (pregunta abierta 9).
+Añadir una dependencia fuera de esta tabla requiere aprobación (§14). `recharts` está aprobado para los gráficos (§18 punto 9).
 
 ## 9. Variables de entorno (solo nombres)
 
