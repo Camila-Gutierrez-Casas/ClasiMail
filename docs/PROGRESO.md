@@ -11,8 +11,10 @@
 
 - **2026-12-02 · Fase 1 — T04 Esqueleto frontend.** Vite + React 19 + React Router en `frontend/`; `src/api/client.js` (URL de `VITE_API_URL`, token de `sessionStorage`); página `Health` que muestra el estado de `/health` o un error en español; ESLint (la plantilla de Vite traía oxlint y se cambió por ESLint, que es lo aprobado) y Vitest + Testing Library + jsdom. Vite lee el `.env` de la raíz (`envDir`). Aprobada por la revisión Opus (tras un rechazo por el `envDir`).
 
+- **2026-12-10 · Fase 1 — T03 Base de datos.** `docker-compose.yml` con PostgreSQL 16 (servicio `db`, credenciales `POSTGRES_*` del `.env` raíz); `app/db.py` (engine, `SessionLocal`, `get_db`, `Base`); Alembic inicializado con la URL de `config.py`; fixtures `db_engine` (crea `clasimail_test` si no existe) y `db` (transacción con rollback por test). Los tests de BD se saltan con aviso si no hay `DATABASE_URL`. Windows bloquea los `.exe` de `venv\Scripts` (uvicorn, pytest, alembic): se usa `python -m` y queda anotado en `CLAUDE.md` §7. Aprobada por la revisión Opus.
+
 ## En curso
-- Fase 1, T03 (base de datos): código escrito; falta verificarlo contra PostgreSQL en Docker.
+- Checkpoint de la fase 1.
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
