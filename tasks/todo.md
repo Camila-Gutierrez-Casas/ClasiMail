@@ -15,61 +15,61 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 1 · **Tamaño:** S · **Depende de:** Ninguna · **Spec:** §8
 **Descripción:** Crear el venv con Python 3.11+ (3.12 disponible) y un `requirements.txt` con todo el backend de SPEC §8 (FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, psycopg, scikit-learn, joblib, httpx, PyJWT, bcrypt, cryptography, python-dotenv, pytest, pytest-cov, ruff). Un test importa cada librería y entrena una `LogisticRegression` mínima. El Control de aplicaciones de Windows ya bloqueó las DLL de pandas; este spike detecta pronto cualquier otro bloqueo.
 **Criterios de aceptación:**
-- [ ] `pip install -r requirements.txt` termina sin errores en el venv.
-- [ ] Todas las librerías de SPEC §8 se importan sin que Windows bloquee ninguna DLL.
-- [ ] Una `LogisticRegression` con `TfidfVectorizer` se entrena y predice sobre datos mínimos.
-- [ ] Si algo se bloquea: queda documentado en `docs/PROGRESO.md` y se decide pasar el backend a Docker (servicio `api`).
+- [x] `pip install -r requirements.txt` termina sin errores en el venv.
+- [x] Todas las librerías de SPEC §8 se importan sin que Windows bloquee ninguna DLL.
+- [x] Una `LogisticRegression` con `TfidfVectorizer` se entrena y predice sobre datos mínimos.
+- [x] (No aplica: nada se bloqueó.) Si algo se bloquea: queda documentado en `docs/PROGRESO.md` y se decide pasar el backend a Docker (servicio `api`).
 **Verificación:**
-- [ ] `pytest tests/test_imports.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: `python -c "import sklearn, psycopg, bcrypt, cryptography"` sin errores.
+- [x] `pytest tests/test_imports.py`
+- [x] `ruff check .`
+- [x] Comprobación manual: `python -c "import sklearn, psycopg, bcrypt, cryptography"` sin errores.
 **Archivos probables:** `backend/requirements.txt`, `backend/tests/test_imports.py`
 
 ## T02: Esqueleto backend
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T01 · **Spec:** §3 (preámbulo), §7 (CORS), §9, §10
 **Descripción:** `app/main.py` con `GET /api/v1/health`, CORS solo al origen de `FRONTEND_URL`, y `app/config.py`. Decisión de configuración: `os.environ` con un `dataclass` pequeño y los nombres de SPEC §9; `python-dotenv` carga el `.env` único de la raíz del repo (`load_dotenv(find_dotenv())`), que también usa Docker Compose. `pyproject.toml` con ruff y pytest; `.env.example` en la raíz solo con nombres; `.gitignore` en la raíz (no existe todavía).
 **Criterios de aceptación:**
-- [ ] `GET /api/v1/health` devuelve 200 con `{"status": "ok"}`.
-- [ ] CORS permite solo el origen de `FRONTEND_URL` (SPEC §7: test de cabeceras).
-- [ ] `.env.example` (raíz) lista todos los nombres de SPEC §9 sin valores reales; los tests no dependen de un `.env` real (fijan sus propios valores de prueba).
-- [ ] `.gitignore` excluye `venv/`, `node_modules/`, `.env` y `.env.*` (salvo `.env.example`), `__pycache__/`, `backend/app/ml/artifacts/`, `dist/` y `.coverage`.
+- [x] `GET /api/v1/health` devuelve 200 con `{"status": "ok"}`.
+- [x] CORS permite solo el origen de `FRONTEND_URL` (SPEC §7: test de cabeceras).
+- [x] `.env.example` (raíz) lista todos los nombres de SPEC §9 sin valores reales; los tests no dependen de un `.env` real (fijan sus propios valores de prueba).
+- [x] `.gitignore` excluye `venv/`, `node_modules/`, `.env` y `.env.*` (salvo `.env.example`), `__pycache__/`, `backend/app/ml/artifacts/`, `dist/` y `.coverage`.
 **Verificación:**
-- [ ] `pytest tests/test_health.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: `uvicorn app.main:app --port 8000` y abrir `/api/v1/health`.
+- [x] `pytest tests/test_health.py`
+- [x] `ruff check .`
+- [x] Comprobación manual: `uvicorn app.main:app --port 8000` y abrir `/api/v1/health`.
 **Archivos probables:** `backend/app/main.py`, `backend/app/config.py`, `backend/pyproject.toml`, `.env.example`, `.gitignore`, `backend/tests/test_health.py`
 
 ## T03: Base de datos
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T02 · **Spec:** §8, §13
 **Descripción:** `docker-compose.yml` con el servicio `db` (PostgreSQL 16, credenciales `POSTGRES_*` del `.env` raíz), `app/db.py` (engine, `SessionLocal`, `get_db`, `Base`), Alembic inicializado (lee `DATABASE_URL` de `config.py`) y `tests/conftest.py` que usa la base `clasimail_test` (misma URL que `DATABASE_URL` cambiando el nombre de la base; se crea si no existe) con transacción y rollback por test.
 **Criterios de aceptación:**
-- [ ] `docker compose up -d db` levanta PostgreSQL 16.
-- [ ] `alembic upgrade head` corre sin errores (aún sin tablas).
-- [ ] La fixture de BD aísla cada test con rollback (un dato creado en un test no se ve en el siguiente).
-- [ ] `get_db` entrega una sesión y la cierra.
+- [x] `docker compose up -d db` levanta PostgreSQL 16.
+- [x] `alembic upgrade head` corre sin errores (aún sin tablas).
+- [x] La fixture de BD aísla cada test con rollback (un dato creado en un test no se ve en el siguiente).
+- [x] `get_db` entrega una sesión y la cierra.
 **Verificación:**
-- [ ] `pytest tests/test_db.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: `docker compose up -d db` y `alembic upgrade head`.
+- [x] `pytest tests/test_db.py`
+- [x] `ruff check .`
+- [x] Comprobación manual: `docker compose up -d db` y `alembic upgrade head`.
 **Archivos probables:** `docker-compose.yml`, `backend/app/db.py`, `backend/alembic.ini`, `backend/tests/conftest.py`, `backend/tests/test_db.py`
 
 ## T04: Esqueleto frontend
 **Fase:** 1 · **Tamaño:** M · **Depende de:** T02 · **Spec:** §6, §8, §10
 **Descripción:** Vite + React + React Router en `frontend/`, `src/api/client.js` (fetch con `VITE_API_URL`, por defecto `http://localhost:8000/api/v1`, y token de `sessionStorage`), ESLint, Vitest + Testing Library y una página que muestra el estado de `/health` con su test (API simulada).
 **Criterios de aceptación:**
-- [ ] `npm run dev` sirve la app en :5173 y muestra el estado de `/health`.
-- [ ] `client.js` toma la URL de `VITE_API_URL` y añade `Authorization: Bearer` si hay token.
-- [ ] La página muestra un mensaje en español si la API falla.
-- [ ] `npm run lint` y `npm run test` pasan.
+- [x] `npm run dev` sirve la app en :5173 y muestra el estado de `/health`.
+- [x] `client.js` toma la URL de `VITE_API_URL` y añade `Authorization: Bearer` si hay token.
+- [x] La página muestra un mensaje en español si la API falla.
+- [x] `npm run lint` y `npm run test` pasan.
 **Verificación:**
-- [ ] `npx vitest run src/pages/Health.test.jsx`
-- [ ] `npm run lint`
-- [ ] Comprobación manual: con el backend arriba, la página muestra "ok".
+- [x] `npx vitest run src/pages/Health.test.jsx`
+- [x] `npm run lint`
+- [x] Comprobación manual: con el backend arriba, la página muestra "ok".
 **Archivos probables:** `frontend/package.json`, `frontend/src/api/client.js`, `frontend/src/pages/Health.jsx`, `frontend/src/pages/Health.test.jsx`, `frontend/src/App.jsx`
 
-## ✔ Checkpoint fase 1: Fundaciones
-- [ ] Todos los tests y lint pasan
-- [ ] Backend y frontend arrancan y `/health` responde desde la página
+## ✔ Checkpoint fase 1: Fundaciones (en verde, 2026-12-10)
+- [x] Todos los tests y lint pasan
+- [x] Backend y frontend arrancan y `/health` responde desde la página
 - [ ] Revisión con la usuaria antes de seguir
 
 ---

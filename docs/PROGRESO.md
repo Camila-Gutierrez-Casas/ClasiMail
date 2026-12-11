@@ -13,8 +13,10 @@
 
 - **2026-12-10 · Fase 1 — T03 Base de datos.** `docker-compose.yml` con PostgreSQL 16 (servicio `db`, credenciales `POSTGRES_*` del `.env` raíz); `app/db.py` (engine, `SessionLocal`, `get_db`, `Base`); Alembic inicializado con la URL de `config.py`; fixtures `db_engine` (crea `clasimail_test` si no existe) y `db` (transacción con rollback por test). Los tests de BD se saltan con aviso si no hay `DATABASE_URL`. Windows bloquea los `.exe` de `venv\Scripts` (uvicorn, pytest, alembic): se usa `python -m` y queda anotado en `CLAUDE.md` §7. Aprobada por la revisión Opus.
 
+- **2026-12-10 · Fase 1 — Checkpoint en verde.** Backend: 21 tests y ruff; frontend: 5 tests, ESLint y build. Con PostgreSQL en Docker, backend en :8000 y frontend en :5173, la página muestra "Estado de la API: ok".
+
 ## En curso
-- Checkpoint de la fase 1.
+- Revisión de la fase 1 con la usuaria antes de empezar la fase 2 (`feat/fase-02-auth`).
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
