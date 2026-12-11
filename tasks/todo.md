@@ -70,7 +70,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 ## ✔ Checkpoint fase 1: Fundaciones (en verde, 2026-12-10)
 - [x] Todos los tests y lint pasan
 - [x] Backend y frontend arrancan y `/health` responde desde la página
-- [ ] Revisión con la usuaria antes de seguir
+- [x] Revisión con la usuaria antes de seguir (2026-12-10)
 
 ---
 
