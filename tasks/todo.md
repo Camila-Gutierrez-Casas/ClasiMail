@@ -130,9 +130,9 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 - [x] Comprobación manual: registrarse, entrar y salir.
 **Archivos probables:** `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.test.jsx`, `frontend/src/pages/Register.test.jsx`, y los placeholders `UserDashboard.jsx`, `SecretariaDashboard.jsx`, `AdminDashboard.jsx` en `frontend/src/pages/` (los rellenan T16, T33 y T34)
 
-## ✔ Checkpoint fase 2: auth
-- [ ] Todos los tests y lint pasan
-- [ ] Registrarse e iniciar sesión desde la UI; admin y secretaria del seed entran a su dashboard
+## ✔ Checkpoint fase 2: auth (en verde, 2026-12-10)
+- [x] Todos los tests y lint pasan
+- [x] Registrarse e iniciar sesión desde la UI; admin y secretaria del seed entran a su dashboard (probado con cuentas de prueba temporales; falta repetirlo con las `SEED_*` reales)
 - [ ] Revisión con la usuaria antes de seguir
 
 ---
