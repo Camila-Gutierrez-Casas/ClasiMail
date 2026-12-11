@@ -1,20 +1,29 @@
 import os
+from pathlib import Path
 
 # Antes de importar la app: los tests no dependen de un .env real.
 os.environ["FRONTEND_URL"] = "http://localhost:5173"
 
 import pytest  # noqa: E402
+from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import create_engine, text  # noqa: E402
 from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.exc import OperationalError  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
+from alembic import command  # noqa: E402
 from app.config import settings  # noqa: E402
-from app.db import Base  # noqa: E402
 from app.main import app  # noqa: E402
 
 TEST_DB = "clasimail_test"
+
+
+def alembic_config(url) -> Config:
+    """Config de Alembic apuntando a la base de tests."""
+    cfg = Config(str(Path(__file__).parent.parent / "alembic.ini"))
+    cfg.attributes["db_url"] = url.render_as_string(hide_password=False)
+    return cfg
 
 
 @pytest.fixture
@@ -38,8 +47,13 @@ def db_engine():
         admin.dispose()
     except OperationalError as exc:
         pytest.skip(f"PostgreSQL no responde ({type(exc).__name__}): se omiten los tests con BD")
-    engine = create_engine(url.set(database=TEST_DB))
-    Base.metadata.create_all(engine)
+    test_url = url.set(database=TEST_DB)
+    engine = create_engine(test_url)
+    # El esquema sale de las migraciones, no de create_all, para que no se desvíen.
+    with engine.begin() as conn:
+        conn.execute(text("DROP SCHEMA public CASCADE"))
+        conn.execute(text("CREATE SCHEMA public"))
+    command.upgrade(alembic_config(test_url), "head")
     yield engine
     engine.dispose()
 
