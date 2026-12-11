@@ -47,12 +47,12 @@ ClasiMail clasifica en 6 categorías los correos de hasta 3 cuentas Microsoft po
 **Checkpoint fase 1:** backend y frontend arrancan, `/health` responde, tests en verde en ambos. **En verde (2026-12-10).**
 
 ### Fase 2 — auth
-- [ ] T05: Modelos roles y users, migración y seed idempotente
-- [ ] T06: `POST /auth/register`
-- [ ] T07: `POST /auth/login`, `GET /auth/me`, dependencias de rol
-- [ ] T08: Frontend Registro, Login, rutas por rol y logout
+- [x] T05: Modelos roles y users, migración y seed idempotente
+- [x] T06: `POST /auth/register`
+- [x] T07: `POST /auth/login`, `GET /auth/me`, dependencias de rol
+- [x] T08: Frontend Registro, Login, rutas por rol y logout
 
-**Checkpoint fase 2:** registro e inicio de sesión desde la UI; admin y secretaria del seed entran a su dashboard.
+**Checkpoint fase 2:** registro e inicio de sesión desde la UI; admin y secretaria del seed entran a su dashboard. **En verde (2026-12-10).**
 
 ### Fase 3 — classifier
 - [ ] T09: Dataset sintético, constante de categorías y `GET /categories`

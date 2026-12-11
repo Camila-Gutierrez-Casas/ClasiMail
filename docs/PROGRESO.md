@@ -23,8 +23,10 @@
 
 - **2026-12-10 · Fase 2 — T08 Frontend registro, login y rutas por rol.** Páginas `Login` y `Register` (errores 401/409/422 en español), sesión (`token` y `role`) en `sessionStorage` (`src/auth.js`), `ProtectedRoute` que manda sin sesión a `/login` y con otro rol al panel propio, paneles vacíos de usuario, secretaria y admin con "Cerrar sesión". `client.js` ahora devuelve `status` y `detail` en los errores, acepta respuestas 204 y solo pone `Content-Type` JSON si el cuerpo es texto. La página de estado pasa a `/estado`. Aprobada por la revisión Opus (re-revisada tras añadir `autoComplete` y tratar el 422 del login como credenciales incorrectas).
 
+- **2026-12-10 · Fase 2 — Checkpoint en verde.** Backend: 52 tests (ninguno saltado) y ruff; frontend: 22 tests, ESLint y build. Prueba en el navegador con PostgreSQL, backend en :8000 (con un `JWT_SECRET` temporal en el proceso) y frontend en :5173: registro, error de credenciales, login y cierre de sesión; admin y secretaria creados con `seed_users` entran a sus paneles; un rol ajeno vuelve a su panel. Las cuentas de prueba se borraron. Bitácora en `docs/bitacora/fase-02-auth.md`.
+
 ## En curso
-- Fase 2 — auth (`feat/fase-02-auth`).
+- Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
