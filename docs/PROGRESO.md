@@ -19,6 +19,8 @@
 
 - **2026-12-10 · Fase 2 — T06 POST /auth/register.** Router `auth` delgado, `AuthService.register` (rol `usuario`, hash bcrypt, 409 si el correo existe en cualquier capitalización, también ante una carrera por el UNIQUE) y schemas `RegisterIn`/`UserOut`. El correo se valida con un tipo `Email` propio en vez de `EmailStr` (exigiría `email-validator`, no aprobada) y la contraseña admite de 8 a 72 bytes (límite de bcrypt): delta spec `docs/SPEC-email-sin-emailstr.md`. Fixture `api_client` que usa la sesión de test. Aprobada por la revisión Opus.
 
+- **2026-12-10 · Fase 2 — T07 Login, /auth/me y roles.** `POST /auth/login` con JWT HS256 (`sub` = id como texto, `role`, `exp` según `JWT_EXPIRE_MINUTES`); mismo 401 para correo inexistente y contraseña errónea, con verificación contra un hash ficticio para no delatar correos por tiempo. `GET /auth/me`. `app/deps.py` con `get_current_user` (401 si falta, caduca o se manipula el token; el rol sale de la BD, no del token) y `require_role` (403). Sin `JWT_SECRET` el backend no firma tokens (error explícito). Aprobada por la revisión Opus.
+
 ## En curso
 - Fase 2 — auth (`feat/fase-02-auth`).
 

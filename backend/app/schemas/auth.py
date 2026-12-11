@@ -33,6 +33,17 @@ class RegisterIn(BaseModel):
         return value
 
 
+class LoginIn(BaseModel):
+    email: Email
+    password: str
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    role: str
+
+
 class UserOut(BaseModel):
     id: int
     full_name: str

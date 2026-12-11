@@ -107,13 +107,13 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T06 · **Spec:** §3.1, §5
 **Descripción:** `POST /auth/login` con JWT HS256 (60 min, claims `sub` y `role`), `GET /auth/me`, y las dependencias `get_current_user` y `require_role`.
 **Criterios de aceptación:**
-- [ ] Login correcto devuelve un JWT cuyo `sub` y `role` coinciden con el usuario (SPEC §3.1).
-- [ ] Correo inexistente y contraseña errónea devuelven el mismo 401 y el mismo mensaje.
-- [ ] Un token expirado o manipulado devuelve 401.
-- [ ] Un `usuario` que llama a una ruta de `require_role("admin")` recibe 403.
+- [x] Login correcto devuelve un JWT cuyo `sub` y `role` coinciden con el usuario (SPEC §3.1).
+- [x] Correo inexistente y contraseña errónea devuelven el mismo 401 y el mismo mensaje.
+- [x] Un token expirado o manipulado devuelve 401.
+- [x] Un `usuario` que llama a una ruta de `require_role("admin")` recibe 403.
 **Verificación:**
-- [ ] `pytest tests/test_auth_login.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_auth_login.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/routers/auth.py`, `backend/app/services/auth_service.py`, `backend/app/deps.py`, `backend/tests/test_auth_login.py`
 
 ## T08: Frontend Registro, Login y rutas por rol
