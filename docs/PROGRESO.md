@@ -17,6 +17,8 @@
 
 - **2026-12-10 · Fase 2 — T05 Modelos, migración y seed.** Modelos `Role` y `User` (email único y en minúsculas, con check en BD); migración `0001` que crea `roles` y `users` e inserta los 3 roles (son datos fijos, así el registro no depende del seed); `app/security.py` con bcrypt directo; `python -m app.seed` idempotente que crea admin y secretaria desde `SEED_*` sin imprimir contraseñas. Los tests ya crean el esquema con Alembic (no con `create_all`) y un test con `compare_metadata` vigila que modelos y migraciones no se desvíen. Aprobada por la revisión Opus.
 
+- **2026-12-10 · Fase 2 — T06 POST /auth/register.** Router `auth` delgado, `AuthService.register` (rol `usuario`, hash bcrypt, 409 si el correo existe en cualquier capitalización, también ante una carrera por el UNIQUE) y schemas `RegisterIn`/`UserOut`. El correo se valida con un tipo `Email` propio en vez de `EmailStr` (exigiría `email-validator`, no aprobada) y la contraseña admite de 8 a 72 bytes (límite de bcrypt): delta spec `docs/SPEC-email-sin-emailstr.md`. Fixture `api_client` que usa la sesión de test. Aprobada por la revisión Opus.
+
 ## En curso
 - Fase 2 — auth (`feat/fase-02-auth`).
 
@@ -25,3 +27,4 @@
 
 ## Decisiones
 - Ver `CLAUDE.md` §3 y `docs/SPEC.md` §17–§18.
+- Delta specs: `docs/SPEC-email-sin-emailstr.md` (validación de correo sin `EmailStr`, contraseña ≤ 72 bytes).

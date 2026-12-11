@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session  # noqa: E402
 
 from alembic import command  # noqa: E402
 from app.config import settings  # noqa: E402
+from app.db import get_db  # noqa: E402
 from app.main import app  # noqa: E402
 
 TEST_DB = "clasimail_test"
@@ -68,3 +69,11 @@ def db(db_engine):
     session.close()
     transaction.rollback()
     connection.close()
+
+
+@pytest.fixture
+def api_client(db):
+    """Cliente cuyos endpoints usan la sesión de test (se deshace al terminar)."""
+    app.dependency_overrides[get_db] = lambda: db
+    yield TestClient(app)
+    app.dependency_overrides.clear()

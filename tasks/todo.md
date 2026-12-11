@@ -94,13 +94,13 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 2 · **Tamaño:** S · **Depende de:** T05 · **Spec:** §3.1, §5
 **Descripción:** Endpoint de registro con `RegisterIn`, hash bcrypt, correo en minúsculas y rol `usuario`. Router delgado y `AuthService` en services.
 **Criterios de aceptación:**
-- [ ] Registro válido crea un usuario con rol `usuario` y devuelve 201 (SPEC §3.1).
-- [ ] Registro con email ya existente, en cualquier capitalización, devuelve 409.
-- [ ] Registro con contraseña de menos de 8 caracteres devuelve 422.
-- [ ] `password_hash` en BD no es la contraseña en claro.
+- [x] Registro válido crea un usuario con rol `usuario` y devuelve 201 (SPEC §3.1).
+- [x] Registro con email ya existente, en cualquier capitalización, devuelve 409.
+- [x] Registro con contraseña de menos de 8 caracteres devuelve 422.
+- [x] `password_hash` en BD no es la contraseña en claro.
 **Verificación:**
-- [ ] `pytest tests/test_auth_register.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_auth_register.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/routers/auth.py`, `backend/app/services/auth_service.py`, `backend/app/schemas/auth.py`, `backend/tests/test_auth_register.py`
 
 ## T07: Login, /auth/me y dependencias de rol
