@@ -21,6 +21,8 @@
 
 - **2026-12-10 · Fase 2 — T07 Login, /auth/me y roles.** `POST /auth/login` con JWT HS256 (`sub` = id como texto, `role`, `exp` según `JWT_EXPIRE_MINUTES`); mismo 401 para correo inexistente y contraseña errónea, con verificación contra un hash ficticio para no delatar correos por tiempo. `GET /auth/me`. `app/deps.py` con `get_current_user` (401 si falta, caduca o se manipula el token; el rol sale de la BD, no del token) y `require_role` (403). Sin `JWT_SECRET` el backend no firma tokens (error explícito). Aprobada por la revisión Opus.
 
+- **2026-12-10 · Fase 2 — T08 Frontend registro, login y rutas por rol.** Páginas `Login` y `Register` (errores 401/409/422 en español), sesión (`token` y `role`) en `sessionStorage` (`src/auth.js`), `ProtectedRoute` que manda sin sesión a `/login` y con otro rol al panel propio, paneles vacíos de usuario, secretaria y admin con "Cerrar sesión". `client.js` ahora devuelve `status` y `detail` en los errores, acepta respuestas 204 y solo pone `Content-Type` JSON si el cuerpo es texto. La página de estado pasa a `/estado`. Aprobada por la revisión Opus (re-revisada tras añadir `autoComplete` y tratar el 422 del login como credenciales incorrectas).
+
 ## En curso
 - Fase 2 — auth (`feat/fase-02-auth`).
 
