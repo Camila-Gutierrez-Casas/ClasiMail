@@ -177,10 +177,13 @@ React (Vite :5173) ──HTTP/JSON──> FastAPI (:8000, prefijo /api/v1) ─�
 
 ```powershell
 # Backend
-cd backend; python -m venv venv; .\venv\Scripts\activate; pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-pytest                                  # todos los tests
-pytest tests/test_x.py::test_y          # un solo test
+# El Control de aplicaciones bloquea los .exe que pip crea en venv\Scripts (uvicorn, pytest, alembic):
+# usar siempre "python -m". ruff.exe sí funciona.
+cd backend; python -m venv venv; .\venv\Scripts\activate; python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+python -m pytest                        # todos los tests (-rs muestra los saltados por falta de BD)
+python -m pytest tests/test_x.py::test_y   # un solo test
+python -m alembic upgrade head          # migraciones (necesita la BD arriba)
 
 # Frontend
 cd frontend; npm install; npm run dev
