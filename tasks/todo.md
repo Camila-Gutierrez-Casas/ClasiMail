@@ -120,14 +120,14 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T07, T04 · **Spec:** §6
 **Descripción:** Páginas Registro y Login, token en `sessionStorage`, rutas protegidas por rol, dashboards vacíos por rol (usuario, secretaria, admin) y logout. Un rol sin permiso es redirigido a su dashboard.
 **Criterios de aceptación:**
-- [ ] Registro envía `full_name`, email y contraseña y muestra errores 409/422 en español.
-- [ ] Login redirige según el `role` recibido.
-- [ ] Una ruta de otro rol redirige al dashboard propio (SPEC §6).
-- [ ] Logout borra el token y vuelve a Login.
+- [x] Registro envía `full_name`, email y contraseña y muestra errores 409/422 en español.
+- [x] Login redirige según el `role` recibido.
+- [x] Una ruta de otro rol redirige al dashboard propio (SPEC §6).
+- [x] Logout borra el token y vuelve a Login.
 **Verificación:**
-- [ ] `npx vitest run src/pages/Login.test.jsx src/pages/Register.test.jsx`
-- [ ] `npm run lint`
-- [ ] Comprobación manual: registrarse, entrar y salir.
+- [x] `npx vitest run src/pages/Login.test.jsx src/pages/Register.test.jsx`
+- [x] `npm run lint`
+- [x] Comprobación manual: registrarse, entrar y salir.
 **Archivos probables:** `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.test.jsx`, `frontend/src/pages/Register.test.jsx`, y los placeholders `UserDashboard.jsx`, `SecretariaDashboard.jsx`, `AdminDashboard.jsx` en `frontend/src/pages/` (los rellenan T16, T33 y T34)
 
 ## ✔ Checkpoint fase 2: auth
