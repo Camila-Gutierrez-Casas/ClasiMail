@@ -49,6 +49,16 @@ Reglas del flujo:
 - **Cambio mínimo.** Se resuelve la tarea completa con el menor código posible, sin sobreingeniería.
 - **Rechazos reales.** La tarea T04 fue rechazada una vez (ver más abajo) y se corrigió antes de commitear.
 
+### Mi papel en el proyecto
+La IA escribe y revisa código; las decisiones y la validación son mías.
+
+- **Definí el problema y el alcance.** ClasiMail es mi proyecto de grado: qué clasifica, para quién y con qué roles (usuario, secretaria, admin).
+- **Resolví las contradicciones de la documentación.** Los documentos académicos no coincidían, y elegí: 6 categorías fijas, de 1 a 3 cuentas Microsoft por usuario, login propio con JWT (Microsoft solo para vincular correos), tokens cifrados y umbral de confianza de 0.30 (`CLAUDE.md` §3).
+- **Aprobé la especificación y el plan** (`docs/SPEC.md`, `tasks/`) antes de que se escribiera código.
+- **Diseñé las reglas de trabajo con la IA:** roles por modelo, revisión independiente obligatoria antes de cada commit, un commit por tarea, nada de push sin mi permiso y prohibición de leer secretos.
+- **Preparé el entorno:** elegí instalar Docker en lugar de cambiar la arquitectura, resolví la activación de la virtualización y de WSL en Windows, y creé el `.env` con las credenciales, que la IA nunca ve.
+- **Validé el resultado a mano:** levanté base de datos, backend y frontend, comprobé la página con la API arriba y caída, y aprobé el checkpoint antes de pasar a la fase 2.
+
 ## 4. Paso a paso por tarea
 
 ### T01 — Spike de dependencias en Windows
@@ -67,7 +77,7 @@ Reglas del flujo:
   - Configuración por variables de entorno con una `dataclass` y un único `.env` en la raíz.
   - `.gitignore` y `pyproject.toml` con ruff y pytest.
 - **Verificación:** tests de health y CORS, ruff limpio.
-- **Commits:** `14eae2c` (esqueleto) y `dd40d05` (`.env.example`). Este último lo creó la usuaria a mano: la regla de permisos de la IA bloquea escribir archivos `.env*`, de modo que la IA nunca toca secretos.
+- **Commits:** `14eae2c` (esqueleto) y `dd40d05` (`.env.example`). Este último lo creé yo a mano: la regla de permisos de la IA bloquea escribir archivos `.env*`, de modo que la IA nunca toca secretos.
 
 ### T04 — Esqueleto del frontend
 - **Objetivo:** una página que demuestre la conexión con el backend.
@@ -89,7 +99,7 @@ Reglas del flujo:
   - Un test que demuestra ese aislamiento.
 - **Mejora tras la revisión:** el salto de tests cuando no hay base de datos se limitó a `OperationalError`, para no ocultar errores de configuración detrás de un "skipped".
 - **Commit:** `fcd3a3b`.
-- **Cierre de la fase:** checkpoint en verde `e2b970a` y registro de la revisión de la usuaria `a48f663`.
+- **Cierre de la fase:** checkpoint en verde `e2b970a` y registro de mi revisión `a48f663`.
 
 ## 5. Problemas reales y cómo se resolvieron
 
