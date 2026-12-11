@@ -4,10 +4,20 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import Role, User
-from app.schemas.auth import RegisterIn
-from app.security import hash_password
+from app.schemas.auth import LoginIn, RegisterIn, TokenOut
+from app.security import create_access_token, hash_password, verify_password
 
 EMAIL_TAKEN = "Ya existe una cuenta con ese correo"
+BAD_CREDENTIALS = "Correo o contraseña incorrectos"
+# Hash ficticio: con correo inexistente se verifica igual, para que el tiempo no delate correos.
+_DUMMY_HASH = hash_password("contraseña-ficticia")
+
+
+def _password_ok(password: str, hashed: str) -> bool:
+    try:
+        return verify_password(password, hashed)
+    except ValueError:  # hash mal formado en BD
+        return False
 
 
 class AuthService:
@@ -31,3 +41,11 @@ class AuthService:
             self.db.rollback()
             raise HTTPException(409, EMAIL_TAKEN) from None
         return user
+
+    def login(self, data: LoginIn) -> TokenOut:
+        user = self.db.scalar(select(User).where(User.email == data.email))
+        ok = _password_ok(data.password, user.password_hash if user else _DUMMY_HASH)
+        if not user or not ok:
+            raise HTTPException(401, BAD_CREDENTIALS)
+        role = user.role.name
+        return TokenOut(access_token=create_access_token(user.id, role), role=role)

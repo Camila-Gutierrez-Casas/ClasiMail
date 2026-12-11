@@ -3,6 +3,7 @@ from pathlib import Path
 
 # Antes de importar la app: los tests no dependen de un .env real.
 os.environ["FRONTEND_URL"] = "http://localhost:5173"
+os.environ["JWT_SECRET"] = "test-secret-no-usar-en-produccion-0123456789"
 
 import pytest  # noqa: E402
 from alembic.config import Config  # noqa: E402
