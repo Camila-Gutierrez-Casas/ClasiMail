@@ -39,12 +39,12 @@ ClasiMail clasifica en 6 categorías los correos de hasta 3 cuentas Microsoft po
 ## Índice de tareas por fase
 
 ### Fase 1 — Fundaciones
-- [ ] T01: Spike de dependencias en Windows
-- [ ] T02: Esqueleto backend (health, config, CORS, ruff/pytest)
-- [ ] T03: Base de datos (Docker, SQLAlchemy, Alembic, conftest)
-- [ ] T04: Esqueleto frontend (Vite, Router, cliente API, Vitest)
+- [x] T01: Spike de dependencias en Windows
+- [x] T02: Esqueleto backend (health, config, CORS, ruff/pytest)
+- [x] T03: Base de datos (Docker, SQLAlchemy, Alembic, conftest)
+- [x] T04: Esqueleto frontend (Vite, Router, cliente API, Vitest)
 
-**Checkpoint fase 1:** backend y frontend arrancan, `/health` responde, tests en verde en ambos.
+**Checkpoint fase 1:** backend y frontend arrancan, `/health` responde, tests en verde en ambos. **En verde (2026-12-10).**
 
 ### Fase 2 — auth
 - [ ] T05: Modelos roles y users, migración y seed idempotente
