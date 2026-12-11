@@ -80,14 +80,14 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T03 · **Spec:** §3.1, §4
 **Descripción:** Modelos SQLAlchemy `Role` y `User` con las columnas de SPEC §4, migración Alembic y `python -m app.seed`, que crea los 3 roles, el admin y la secretaria desde `SEED_*` (SPEC §9).
 **Criterios de aceptación:**
-- [ ] `python -m app.seed` crea admin y secretaria una sola vez (idempotente) y no imprime contraseñas (SPEC §3.1).
-- [ ] La tabla `roles` queda con `admin`, `secretaria` y `usuario`.
-- [ ] `users.email` es único y se guarda en minúsculas.
-- [ ] `alembic upgrade head` y `alembic downgrade -1` funcionan.
+- [x] `python -m app.seed` crea admin y secretaria una sola vez (idempotente) y no imprime contraseñas (SPEC §3.1).
+- [x] La tabla `roles` queda con `admin`, `secretaria` y `usuario`.
+- [x] `users.email` es único y se guarda en minúsculas.
+- [x] `alembic upgrade head` y `alembic downgrade -1` funcionan.
 **Verificación:**
-- [ ] `pytest tests/test_seed.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: ejecutar el seed dos veces y contar filas en `users`.
+- [x] `pytest tests/test_seed.py`
+- [x] `ruff check .`
+- [ ] Comprobación manual: ejecutar el seed dos veces y contar filas en `users`. (Pendiente: faltan las variables `SEED_*` en el `.env`; cubierto por los tests de idempotencia.)
 **Archivos probables:** `backend/app/models/user.py`, `backend/app/seed.py`, `backend/alembic/versions/<rev>_users.py`, `backend/tests/test_seed.py`
 
 ## T06: POST /auth/register

@@ -15,8 +15,10 @@
 
 - **2026-12-10 · Fase 1 — Checkpoint en verde.** Backend: 21 tests y ruff; frontend: 5 tests, ESLint y build. Con PostgreSQL en Docker, backend en :8000 y frontend en :5173, la página muestra "Estado de la API: ok".
 
+- **2026-12-10 · Fase 2 — T05 Modelos, migración y seed.** Modelos `Role` y `User` (email único y en minúsculas, con check en BD); migración `0001` que crea `roles` y `users` e inserta los 3 roles (son datos fijos, así el registro no depende del seed); `app/security.py` con bcrypt directo; `python -m app.seed` idempotente que crea admin y secretaria desde `SEED_*` sin imprimir contraseñas. Los tests ya crean el esquema con Alembic (no con `create_all`) y un test con `compare_metadata` vigila que modelos y migraciones no se desvíen. Aprobada por la revisión Opus.
+
 ## En curso
-- Revisión de la fase 1 con la usuaria antes de empezar la fase 2 (`feat/fase-02-auth`).
+- Fase 2 — auth (`feat/fase-02-auth`).
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
