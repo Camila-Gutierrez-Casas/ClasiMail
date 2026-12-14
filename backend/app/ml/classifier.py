@@ -43,8 +43,9 @@ class Classifier:
         x_tr, x_te, y_tr, y_te = train_test_split(
             texts, labels, test_size=0.2, stratify=labels, random_state=42
         )
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2))
-        model = LogisticRegression(max_iter=1000).fit(vectorizer.fit_transform(x_tr), y_tr)
+        vectorizer = TfidfVectorizer()
+        # C=20: con C=1 las probabilidades salen tan planas que casi todo cae bajo el umbral 0.30.
+        model = LogisticRegression(C=20, max_iter=1000).fit(vectorizer.fit_transform(x_tr), y_tr)
         y_pred = model.predict(vectorizer.transform(x_te))
         report = classification_report(y_te, y_pred, output_dict=True, zero_division=0)
         now = datetime.now(UTC)

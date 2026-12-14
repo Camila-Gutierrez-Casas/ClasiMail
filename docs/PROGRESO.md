@@ -35,6 +35,8 @@
 
 - **2026-12-13 · Fase 3 — Checkpoint en verde.** Backend: 86 tests (ninguno saltado) y ruff. Con PostgreSQL, la migración `0002` aplicada y el backend arrancado (con un `JWT_SECRET` temporal en el proceso), el primer arranque crea `app/ml/artifacts/` (fuera de git) y `POST /api/v1/emails/classify` devuelve categoría, confianza y `model_version`: 5 textos de prueba (educación, spam, salud, urgente, trabajo) quedan bien clasificados, con confianzas de 0.31 a 0.69. Sin token, 401. La cuenta y los correos de prueba se borraron.
 
+- **2026-12-13 · Fase 3 — Ajuste del clasificador (tras el checkpoint).** (1) Decisión: el phishing ("tu cuenta será bloqueada", "verifica tu identidad", "cambia tu clave") es `spam`, no `urgente`. Se reetiquetaron 8 filas, se añadieron 5 urgencias legítimas y 4 ejemplos de phishing (257 filas: spam 53, trabajo 43, educacion/salud/otros 41, urgente 38). (2) El modelo pasa a unigramas y `LogisticRegression(C=20)`. Con C=1 y bigramas, las probabilidades salían tan planas que en validación cruzada ~65 % de los textos no vistos quedaba bajo 0.30 y caía en `otros` (accuracy tras el umbral ≈ 0.50). Con C=20, accuracy de CV ≈ 0.87, accuracy tras el umbral ≈ 0.87 y solo ~4 % bajo el umbral. **Accuracy de test con el CSV base: 0.885 (f1 macro 0.875).** La confianza ya no es una probabilidad calibrada; solo sirve para el umbral. Nuevo test que vigila que un texto claro supere 0.30. Aprobado por la revisión Opus. Los artefactos viejos de `app/ml/artifacts/` se borraron para que el próximo arranque reentrene.
+
 ## En curso
 - Revisión de la fase 3 con la usuaria (probar `POST /emails/classify`).
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.

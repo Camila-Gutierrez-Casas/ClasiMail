@@ -23,6 +23,13 @@ def test_classify_email_returns_valid_category_and_confidence(trained):
     assert 0 <= confidence <= 1
 
 
+def test_clear_text_passes_threshold(trained):
+    # Vigila que las probabilidades no salgan tan planas que todo acabe en "otros".
+    category, confidence = trained.classify_email("Cita medica", "laboratorio del doctor")
+    assert category == "salud"
+    assert confidence >= 0.30
+
+
 def test_apply_threshold():
     assert apply_threshold("salud", 0.29) == "otros"
     assert apply_threshold("salud", 0.30) == "salud"
