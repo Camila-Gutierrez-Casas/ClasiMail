@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.ml.classifier import Classifier
-from app.routers import auth, categories
+from app.routers import auth, categories, emails
 
 
 @asynccontextmanager
@@ -36,4 +36,5 @@ def health() -> dict[str, str]:
 
 api.include_router(auth.router)
 api.include_router(categories.router)
+api.include_router(emails.router)
 app.include_router(api)
