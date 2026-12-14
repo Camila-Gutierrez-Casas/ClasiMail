@@ -25,6 +25,8 @@
 
 - **2026-12-10 · Fase 2 — Checkpoint en verde.** Backend: 52 tests (ninguno saltado) y ruff; frontend: 22 tests, ESLint y build. Prueba en el navegador con PostgreSQL, backend en :8000 (con un `JWT_SECRET` temporal en el proceso) y frontend en :5173: registro, error de credenciales, login y cierre de sesión; admin y secretaria creados con `seed_users` entran a sus paneles; un rol ajeno vuelve a su panel. Las cuentas de prueba se borraron. Bitácora en `docs/bitacora/fase-02-auth.md`.
 
+- **2026-12-13 · Fase 3 — T10 preprocess_text.** `app/ml/preprocess.py` (minúsculas, sin HTML ni entidades, URLs, correos, tildes, números ni signos; idempotente) y `app/ml/stopwords_es.py` con 226 stopwords propias sin tildes y sin NLTK. Se dejaron fuera de la lista `ahora`, `ya`, `antes` y `dia` porque señalan urgencia o spam. 18 tests. Aprobada por la revisión Opus (re-revisada tras quitar esas palabras de la lista).
+
 ## En curso
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
