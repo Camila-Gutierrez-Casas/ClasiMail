@@ -37,9 +37,9 @@ Antes de escribir código se verificó algo poco habitual: que las dependencias 
 
 | Rol | Modelo | Qué hace |
 |---|---|---|
-| Orquestador | Claude Opus | Analiza, decide, parte el trabajo y acepta o rechaza resultados. |
-| Escritor | Claude Sonnet | Implementa código, tests y documentación. |
-| Revisor | Claude Opus, contexto nuevo | Revisa cada tarea antes de su commit. |
+| Orquestador | Opus | Analiza, decide, parte el trabajo y acepta o rechaza resultados. |
+| Escritor | Sonnet | Implementa código, tests y documentación. |
+| Revisor | Opus, contexto nuevo | Revisa cada tarea antes de su commit. |
 
 Reglas del flujo:
 
