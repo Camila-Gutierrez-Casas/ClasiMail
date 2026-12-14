@@ -29,6 +29,8 @@
 
 - **2026-12-13 · Fase 3 — T09 Dataset y categorías.** `backend/data/base_dataset.csv` sintético en español escrito para el proyecto (248 filas: trabajo 43 y 41 por cada una de las demás; sin correos, URLs, nombres ni datos reales), constante única `CATEGORIES` en `app/ml/categories.py` y `GET /api/v1/categories` autenticado (401 sin token). Tests del dataset (cabecera, mínimo por categoría, sin vacíos, duplicados ni correos/URLs) y del endpoint. Accuracy orientativa medida por la revisión: 0.88 en validación cruzada de 5 particiones. Aprobada por la revisión Opus.
 
+- **2026-12-13 · Fase 3 — T11 Classifier.** `app/ml/classifier.py`: clase `Classifier` (directorio de artefactos y CSV por parámetro) que entrena TF-IDF (1-2 gramas) + `LogisticRegression` con split 80/20 estratificado, guarda `model.joblib`, `vectorizer.joblib` y `metrics.json` (versión `YYYYMMDDTHHMMSS` en UTC, muestras, accuracy, precision/recall/f1 macro, por categoría y matriz de confusión), `load_model_and_vectorizer`, `ensure_model_artifacts` (no reentrena si existen) y `classify_email` con umbral `apply_threshold` (< 0.30 ⇒ `otros`). Se carga al arrancar en el `lifespan` de `main.py` y se inyecta con `get_classifier` (`deps.py`). Tests con un CSV mínimo de fixture y `tmp_path`. **Accuracy de test con el CSV base: 0.82 (f1 macro 0.813)**, por encima del umbral orientativo de 0.70. Los artefactos quedan fuera de git. Aprobada por la revisión Opus.
+
 ## En curso
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
