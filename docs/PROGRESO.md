@@ -27,6 +27,8 @@
 
 - **2026-12-13 · Fase 3 — T10 preprocess_text.** `app/ml/preprocess.py` (minúsculas, sin HTML ni entidades, URLs, correos, tildes, números ni signos; idempotente) y `app/ml/stopwords_es.py` con 226 stopwords propias sin tildes y sin NLTK. Se dejaron fuera de la lista `ahora`, `ya`, `antes` y `dia` porque señalan urgencia o spam. 18 tests. Aprobada por la revisión Opus (re-revisada tras quitar esas palabras de la lista).
 
+- **2026-12-13 · Fase 3 — T09 Dataset y categorías.** `backend/data/base_dataset.csv` sintético en español escrito para el proyecto (248 filas: trabajo 43 y 41 por cada una de las demás; sin correos, URLs, nombres ni datos reales), constante única `CATEGORIES` en `app/ml/categories.py` y `GET /api/v1/categories` autenticado (401 sin token). Tests del dataset (cabecera, mínimo por categoría, sin vacíos, duplicados ni correos/URLs) y del endpoint. Accuracy orientativa medida por la revisión: 0.88 en validación cruzada de 5 particiones. Aprobada por la revisión Opus.
+
 ## En curso
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
