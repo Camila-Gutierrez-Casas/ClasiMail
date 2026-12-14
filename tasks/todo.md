@@ -80,59 +80,59 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T03 · **Spec:** §3.1, §4
 **Descripción:** Modelos SQLAlchemy `Role` y `User` con las columnas de SPEC §4, migración Alembic y `python -m app.seed`, que crea los 3 roles, el admin y la secretaria desde `SEED_*` (SPEC §9).
 **Criterios de aceptación:**
-- [ ] `python -m app.seed` crea admin y secretaria una sola vez (idempotente) y no imprime contraseñas (SPEC §3.1).
-- [ ] La tabla `roles` queda con `admin`, `secretaria` y `usuario`.
-- [ ] `users.email` es único y se guarda en minúsculas.
-- [ ] `alembic upgrade head` y `alembic downgrade -1` funcionan.
+- [x] `python -m app.seed` crea admin y secretaria una sola vez (idempotente) y no imprime contraseñas (SPEC §3.1).
+- [x] La tabla `roles` queda con `admin`, `secretaria` y `usuario`.
+- [x] `users.email` es único y se guarda en minúsculas.
+- [x] `alembic upgrade head` y `alembic downgrade -1` funcionan.
 **Verificación:**
-- [ ] `pytest tests/test_seed.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: ejecutar el seed dos veces y contar filas en `users`.
+- [x] `pytest tests/test_seed.py`
+- [x] `ruff check .`
+- [ ] Comprobación manual: ejecutar el seed dos veces y contar filas en `users`. (Pendiente: faltan las variables `SEED_*` en el `.env`; cubierto por los tests de idempotencia.)
 **Archivos probables:** `backend/app/models/user.py`, `backend/app/seed.py`, `backend/alembic/versions/<rev>_users.py`, `backend/tests/test_seed.py`
 
 ## T06: POST /auth/register
 **Fase:** 2 · **Tamaño:** S · **Depende de:** T05 · **Spec:** §3.1, §5
 **Descripción:** Endpoint de registro con `RegisterIn`, hash bcrypt, correo en minúsculas y rol `usuario`. Router delgado y `AuthService` en services.
 **Criterios de aceptación:**
-- [ ] Registro válido crea un usuario con rol `usuario` y devuelve 201 (SPEC §3.1).
-- [ ] Registro con email ya existente, en cualquier capitalización, devuelve 409.
-- [ ] Registro con contraseña de menos de 8 caracteres devuelve 422.
-- [ ] `password_hash` en BD no es la contraseña en claro.
+- [x] Registro válido crea un usuario con rol `usuario` y devuelve 201 (SPEC §3.1).
+- [x] Registro con email ya existente, en cualquier capitalización, devuelve 409.
+- [x] Registro con contraseña de menos de 8 caracteres devuelve 422.
+- [x] `password_hash` en BD no es la contraseña en claro.
 **Verificación:**
-- [ ] `pytest tests/test_auth_register.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_auth_register.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/routers/auth.py`, `backend/app/services/auth_service.py`, `backend/app/schemas/auth.py`, `backend/tests/test_auth_register.py`
 
 ## T07: Login, /auth/me y dependencias de rol
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T06 · **Spec:** §3.1, §5
 **Descripción:** `POST /auth/login` con JWT HS256 (60 min, claims `sub` y `role`), `GET /auth/me`, y las dependencias `get_current_user` y `require_role`.
 **Criterios de aceptación:**
-- [ ] Login correcto devuelve un JWT cuyo `sub` y `role` coinciden con el usuario (SPEC §3.1).
-- [ ] Correo inexistente y contraseña errónea devuelven el mismo 401 y el mismo mensaje.
-- [ ] Un token expirado o manipulado devuelve 401.
-- [ ] Un `usuario` que llama a una ruta de `require_role("admin")` recibe 403.
+- [x] Login correcto devuelve un JWT cuyo `sub` y `role` coinciden con el usuario (SPEC §3.1).
+- [x] Correo inexistente y contraseña errónea devuelven el mismo 401 y el mismo mensaje.
+- [x] Un token expirado o manipulado devuelve 401.
+- [x] Un `usuario` que llama a una ruta de `require_role("admin")` recibe 403.
 **Verificación:**
-- [ ] `pytest tests/test_auth_login.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_auth_login.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/routers/auth.py`, `backend/app/services/auth_service.py`, `backend/app/deps.py`, `backend/tests/test_auth_login.py`
 
 ## T08: Frontend Registro, Login y rutas por rol
 **Fase:** 2 · **Tamaño:** M · **Depende de:** T07, T04 · **Spec:** §6
 **Descripción:** Páginas Registro y Login, token en `sessionStorage`, rutas protegidas por rol, dashboards vacíos por rol (usuario, secretaria, admin) y logout. Un rol sin permiso es redirigido a su dashboard.
 **Criterios de aceptación:**
-- [ ] Registro envía `full_name`, email y contraseña y muestra errores 409/422 en español.
-- [ ] Login redirige según el `role` recibido.
-- [ ] Una ruta de otro rol redirige al dashboard propio (SPEC §6).
-- [ ] Logout borra el token y vuelve a Login.
+- [x] Registro envía `full_name`, email y contraseña y muestra errores 409/422 en español.
+- [x] Login redirige según el `role` recibido.
+- [x] Una ruta de otro rol redirige al dashboard propio (SPEC §6).
+- [x] Logout borra el token y vuelve a Login.
 **Verificación:**
-- [ ] `npx vitest run src/pages/Login.test.jsx src/pages/Register.test.jsx`
-- [ ] `npm run lint`
-- [ ] Comprobación manual: registrarse, entrar y salir.
+- [x] `npx vitest run src/pages/Login.test.jsx src/pages/Register.test.jsx`
+- [x] `npm run lint`
+- [x] Comprobación manual: registrarse, entrar y salir.
 **Archivos probables:** `frontend/src/pages/Login.jsx`, `frontend/src/pages/Register.jsx`, `frontend/src/components/ProtectedRoute.jsx`, `frontend/src/pages/Login.test.jsx`, `frontend/src/pages/Register.test.jsx`, y los placeholders `UserDashboard.jsx`, `SecretariaDashboard.jsx`, `AdminDashboard.jsx` en `frontend/src/pages/` (los rellenan T16, T33 y T34)
 
-## ✔ Checkpoint fase 2: auth
-- [ ] Todos los tests y lint pasan
-- [ ] Registrarse e iniciar sesión desde la UI; admin y secretaria del seed entran a su dashboard
+## ✔ Checkpoint fase 2: auth (en verde, 2026-12-10)
+- [x] Todos los tests y lint pasan
+- [x] Registrarse e iniciar sesión desde la UI; admin y secretaria del seed entran a su dashboard (probado con cuentas de prueba temporales; falta repetirlo con las `SEED_*` reales)
 - [ ] Revisión con la usuaria antes de seguir
 
 ---

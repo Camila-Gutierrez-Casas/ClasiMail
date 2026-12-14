@@ -2,6 +2,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.routers import auth
 
 app = FastAPI(title="ClasiMail")
 app.add_middleware(
@@ -20,4 +21,5 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+api.include_router(auth.router)
 app.include_router(api)

@@ -15,11 +15,22 @@
 
 - **2026-12-10 · Fase 1 — Checkpoint en verde.** Backend: 21 tests y ruff; frontend: 5 tests, ESLint y build. Con PostgreSQL en Docker, backend en :8000 y frontend en :5173, la página muestra "Estado de la API: ok".
 
+- **2026-12-10 · Fase 2 — T05 Modelos, migración y seed.** Modelos `Role` y `User` (email único y en minúsculas, con check en BD); migración `0001` que crea `roles` y `users` e inserta los 3 roles (son datos fijos, así el registro no depende del seed); `app/security.py` con bcrypt directo; `python -m app.seed` idempotente que crea admin y secretaria desde `SEED_*` sin imprimir contraseñas. Los tests ya crean el esquema con Alembic (no con `create_all`) y un test con `compare_metadata` vigila que modelos y migraciones no se desvíen. Aprobada por la revisión Opus.
+
+- **2026-12-10 · Fase 2 — T06 POST /auth/register.** Router `auth` delgado, `AuthService.register` (rol `usuario`, hash bcrypt, 409 si el correo existe en cualquier capitalización, también ante una carrera por el UNIQUE) y schemas `RegisterIn`/`UserOut`. El correo se valida con un tipo `Email` propio en vez de `EmailStr` (exigiría `email-validator`, no aprobada) y la contraseña admite de 8 a 72 bytes (límite de bcrypt): delta spec `docs/SPEC-email-sin-emailstr.md`. Fixture `api_client` que usa la sesión de test. Aprobada por la revisión Opus.
+
+- **2026-12-10 · Fase 2 — T07 Login, /auth/me y roles.** `POST /auth/login` con JWT HS256 (`sub` = id como texto, `role`, `exp` según `JWT_EXPIRE_MINUTES`); mismo 401 para correo inexistente y contraseña errónea, con verificación contra un hash ficticio para no delatar correos por tiempo. `GET /auth/me`. `app/deps.py` con `get_current_user` (401 si falta, caduca o se manipula el token; el rol sale de la BD, no del token) y `require_role` (403). Sin `JWT_SECRET` el backend no firma tokens (error explícito). Aprobada por la revisión Opus.
+
+- **2026-12-10 · Fase 2 — T08 Frontend registro, login y rutas por rol.** Páginas `Login` y `Register` (errores 401/409/422 en español), sesión (`token` y `role`) en `sessionStorage` (`src/auth.js`), `ProtectedRoute` que manda sin sesión a `/login` y con otro rol al panel propio, paneles vacíos de usuario, secretaria y admin con "Cerrar sesión". `client.js` ahora devuelve `status` y `detail` en los errores, acepta respuestas 204 y solo pone `Content-Type` JSON si el cuerpo es texto. La página de estado pasa a `/estado`. Aprobada por la revisión Opus (re-revisada tras añadir `autoComplete` y tratar el 422 del login como credenciales incorrectas).
+
+- **2026-12-10 · Fase 2 — Checkpoint en verde.** Backend: 52 tests (ninguno saltado) y ruff; frontend: 22 tests, ESLint y build. Prueba en el navegador con PostgreSQL, backend en :8000 (con un `JWT_SECRET` temporal en el proceso) y frontend en :5173: registro, error de credenciales, login y cierre de sesión; admin y secretaria creados con `seed_users` entran a sus paneles; un rol ajeno vuelve a su panel. Las cuentas de prueba se borraron. Bitácora en `docs/bitacora/fase-02-auth.md`.
+
 ## En curso
-- Revisión de la fase 1 con la usuaria antes de empezar la fase 2 (`feat/fase-02-auth`).
+- Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
 ## Pendiente
 - Implementar los módulos en el orden de `docs/SPEC.md` §2: `auth` → `classifier` → `accounts` → `audit-log` → `sync` → `emails` → `chatbot` → `training` → `analytics`.
 
 ## Decisiones
 - Ver `CLAUDE.md` §3 y `docs/SPEC.md` §17–§18.
+- Delta specs: `docs/SPEC-email-sin-emailstr.md` (validación de correo sin `EmailStr`, contraseña ≤ 72 bytes).

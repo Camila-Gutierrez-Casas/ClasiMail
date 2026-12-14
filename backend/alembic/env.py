@@ -3,6 +3,7 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config, pool
 
 from alembic import context
+from app import models  # noqa: F401  (registra los modelos en Base.metadata)
 from app.config import settings
 from app.db import Base
 
@@ -22,7 +23,9 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
+# Los tests pasan su URL con config.attributes["db_url"].
+db_url = config.attributes.get("db_url") or settings.DATABASE_URL
+config.set_main_option("sqlalchemy.url", db_url.replace("%", "%%"))
 
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
