@@ -143,58 +143,58 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 **Fase:** 3 · **Tamaño:** S · **Depende de:** T02, T07 (el endpoint exige JWT) · **Spec:** §3.2, §18 punto 1
 **Descripción:** `backend/data/base_dataset.csv` (`subject, body, category`) sintético en español, sin datos reales, con al menos 30 ejemplos variados por categoría. Constante única de categorías en `app/ml/categories.py` y `GET /categories`.
 **Criterios de aceptación:**
-- [ ] El CSV tiene al menos 30 filas por cada una de las 6 categorías y ninguna fila vacía.
-- [ ] El CSV no contiene correos, nombres ni datos reales.
-- [ ] `GET /categories` devuelve las 6 categorías desde la constante única (SPEC §3.2).
-- [ ] Sin token, `GET /categories` devuelve 401.
+- [x] El CSV tiene al menos 30 filas por cada una de las 6 categorías y ninguna fila vacía.
+- [x] El CSV no contiene correos, nombres ni datos reales.
+- [x] `GET /categories` devuelve las 6 categorías desde la constante única (SPEC §3.2).
+- [x] Sin token, `GET /categories` devuelve 401.
 **Verificación:**
-- [ ] `pytest tests/test_categories.py tests/test_dataset.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_categories.py tests/test_dataset.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/data/base_dataset.csv`, `backend/app/ml/categories.py`, `backend/app/routers/categories.py`, `backend/tests/test_categories.py`, `backend/tests/test_dataset.py`
 
 ## T10: preprocess_text
 **Fase:** 3 · **Tamaño:** S · **Depende de:** T02 · **Spec:** §3.2
 **Descripción:** `preprocess_text` con minúsculas, sin HTML, URLs, correos, números, signos ni tildes, y con stopwords en español de lista propia (sin NLTK).
 **Criterios de aceptación:**
-- [ ] Elimina HTML, URLs, correos, números, signos y tildes, y es idempotente (SPEC §3.2).
-- [ ] `preprocess_text("")` devuelve cadena vacía sin error.
-- [ ] Quita las stopwords de la lista propia.
-- [ ] No importa NLTK.
+- [x] Elimina HTML, URLs, correos, números, signos y tildes, y es idempotente (SPEC §3.2).
+- [x] `preprocess_text("")` devuelve cadena vacía sin error.
+- [x] Quita las stopwords de la lista propia.
+- [x] No importa NLTK.
 **Verificación:**
-- [ ] `pytest tests/test_preprocess.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_preprocess.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/ml/preprocess.py`, `backend/app/ml/stopwords_es.py`, `backend/tests/test_preprocess.py`
 
 ## T11: Classifier
 **Fase:** 3 · **Tamaño:** M · **Depende de:** T09, T10 · **Spec:** §3.2
 **Descripción:** `Classifier`: entrena desde CSV (TF-IDF + `LogisticRegression`), guarda `model.joblib`, `vectorizer.joblib` y `metrics.json` en `backend/app/ml/artifacts/` (fuera de git), `load_model_and_vectorizer`, `ensure_model_artifacts`, `classify_email` con umbral 0.30 y carga al arrancar en `lifespan`. El directorio de artefactos y el CSV se reciben por parámetro (por defecto los de SPEC §3.2), para que los tests usen `tmp_path` y nunca pisen los artefactos reales. Se prueba con un fixture mínimo. Anotar en `docs/PROGRESO.md` la accuracy obtenida con el CSV base.
 **Criterios de aceptación:**
-- [ ] `classify_email` devuelve una categoría de las 6 y una confianza en [0, 1].
-- [ ] Con confianza < 0.30 devuelve `otros`; con 0.30 exacto conserva la predicha (SPEC §3.2).
-- [ ] Sin artefactos, `ensure_model_artifacts()` los crea desde el CSV; con artefactos, no reentrena.
-- [ ] `model_version` tiene formato `YYYYMMDDTHHMMSS`.
+- [x] `classify_email` devuelve una categoría de las 6 y una confianza en [0, 1].
+- [x] Con confianza < 0.30 devuelve `otros`; con 0.30 exacto conserva la predicha (SPEC §3.2).
+- [x] Sin artefactos, `ensure_model_artifacts()` los crea desde el CSV; con artefactos, no reentrena.
+- [x] `model_version` tiene formato `YYYYMMDDTHHMMSS`.
 **Verificación:**
-- [ ] `pytest tests/test_classifier.py`
-- [ ] `ruff check .`
-- [ ] Comprobación manual: arrancar la app y ver que crea `artifacts/`; `git status` no los muestra (los excluye el `.gitignore` raíz de T02).
+- [x] `pytest tests/test_classifier.py`
+- [x] `ruff check .`
+- [x] Comprobación manual: arrancar la app y ver que crea `artifacts/`; `git status` no los muestra (los excluye el `.gitignore` raíz de T02).
 **Archivos probables:** `backend/app/ml/classifier.py`, `backend/app/main.py`, `backend/tests/test_classifier.py`, `backend/tests/fixtures/mini_dataset.csv`
 
 ## T12: Modelo emails y POST /emails/classify
 **Fase:** 3 · **Tamaño:** M · **Depende de:** T11, T07, T03 · **Spec:** §3.5, §4, §5
 **Descripción:** Modelo `Email` con todas las columnas e índices de SPEC §4 (incluidos el único `(linked_account_id, graph_message_id)` y los dos índices), migración, y `POST /emails/classify` que guarda el correo demo. `linked_account_id` es entero nulo sin FK hasta T13 (la FK se añade en la migración de T13).
 **Criterios de aceptación:**
-- [ ] `classify` guarda el correo demo con `linked_account_id = null` e `is_synced_from_microsoft = false`, y devuelve `model_version` (SPEC §3.5).
-- [ ] `original_category = predicted_category` y `was_corrected = false` al crearlo.
-- [ ] Los índices `(owner_user_id, predicted_category)` y `(owner_user_id, received_at)` existen.
-- [ ] Sin token devuelve 401.
+- [x] `classify` guarda el correo demo con `linked_account_id = null` e `is_synced_from_microsoft = false`, y devuelve `model_version` (SPEC §3.5).
+- [x] `original_category = predicted_category` y `was_corrected = false` al crearlo.
+- [x] Los índices `(owner_user_id, predicted_category)` y `(owner_user_id, received_at)` existen.
+- [x] Sin token devuelve 401.
 **Verificación:**
-- [ ] `pytest tests/test_emails_classify.py`
-- [ ] `ruff check .`
+- [x] `pytest tests/test_emails_classify.py`
+- [x] `ruff check .`
 **Archivos probables:** `backend/app/models/email.py`, `backend/app/schemas/email.py` (`EmailClassifyIn`, `EmailOut`, `EmailClassifyResponse`), `backend/app/services/email_service.py`, `backend/app/routers/emails.py`, `backend/alembic/versions/<rev>_emails.py`, `backend/tests/test_emails_classify.py`
 
-## ✔ Checkpoint fase 3: classifier
-- [ ] Todos los tests y lint pasan
-- [ ] Clasificar un texto por la API devuelve categoría, confianza y `model_version`
+## ✔ Checkpoint fase 3: classifier (en verde, 2026-12-13)
+- [x] Todos los tests y lint pasan
+- [x] Clasificar un texto por la API devuelve categoría, confianza y `model_version`
 - [ ] Revisión con la usuaria antes de seguir
 
 ---

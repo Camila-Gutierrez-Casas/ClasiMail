@@ -55,12 +55,12 @@ ClasiMail clasifica en 6 categorías los correos de hasta 3 cuentas Microsoft po
 **Checkpoint fase 2:** registro e inicio de sesión desde la UI; admin y secretaria del seed entran a su dashboard. **En verde (2026-12-10).**
 
 ### Fase 3 — classifier
-- [ ] T09: Dataset sintético, constante de categorías y `GET /categories`
-- [ ] T10: `preprocess_text` y stopwords propias
-- [ ] T11: `Classifier` (entrenar, artefactos, umbral 0.30, lifespan)
-- [ ] T12: Modelo `emails`, migración y `POST /emails/classify`
+- [x] T09: Dataset sintético, constante de categorías y `GET /categories`
+- [x] T10: `preprocess_text` y stopwords propias
+- [x] T11: `Classifier` (entrenar, artefactos, umbral 0.30, lifespan)
+- [x] T12: Modelo `emails`, migración y `POST /emails/classify`
 
-**Checkpoint fase 3:** clasificar un texto por la API devuelve categoría, confianza y `model_version`.
+**Checkpoint fase 3:** clasificar un texto por la API devuelve categoría, confianza y `model_version`. **En verde (2026-12-13).**
 
 ### Fase 4 — accounts
 - [ ] T13: Modelo `linked_accounts` y cifrado Fernet

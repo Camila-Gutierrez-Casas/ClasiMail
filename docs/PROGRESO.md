@@ -33,7 +33,10 @@
 
 - **2026-12-13 · Fase 3 — T12 Modelo emails y POST /emails/classify.** Modelo `Email` con las 17 columnas de SPEC §4, único `uq_emails_account_message` e índices `ix_emails_owner_category` e `ix_emails_owner_received`; `linked_account_id` queda entero nulo sin FK hasta T13. Migración `0002`. Schemas `EmailClassifyIn` (asunto y cuerpo no vacíos), `EmailOut` y `EmailClassifyResponse`; `EmailService.create_classified_email` guarda el correo demo (`linked_account_id = null`, `is_synced_from_microsoft = false`, `original_category = predicted_category`, `was_corrected = false`). `POST /api/v1/emails/classify` responde 201 con el correo y `model_version`. Tests con el clasificador del fixture inyectado por `dependency_overrides`. Aprobada por la revisión Opus.
 
+- **2026-12-13 · Fase 3 — Checkpoint en verde.** Backend: 86 tests (ninguno saltado) y ruff. Con PostgreSQL, la migración `0002` aplicada y el backend arrancado (con un `JWT_SECRET` temporal en el proceso), el primer arranque crea `app/ml/artifacts/` (fuera de git) y `POST /api/v1/emails/classify` devuelve categoría, confianza y `model_version`: 5 textos de prueba (educación, spam, salud, urgente, trabajo) quedan bien clasificados, con confianzas de 0.31 a 0.69. Sin token, 401. La cuenta y los correos de prueba se borraron.
+
 ## En curso
+- Revisión de la fase 3 con la usuaria (probar `POST /emails/classify`).
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
 
 ## Pendiente
