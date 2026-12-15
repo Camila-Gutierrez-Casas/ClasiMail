@@ -4,6 +4,12 @@ from pathlib import Path
 # Antes de importar la app: los tests no dependen de un .env real.
 os.environ["FRONTEND_URL"] = "http://localhost:5173"
 os.environ["JWT_SECRET"] = "test-secret-no-usar-en-produccion-0123456789"
+# Clave Fernet de prueba
+os.environ["TOKEN_ENCRYPTION_KEY"] = "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
+os.environ["MS_CLIENT_ID"] = "test-client-id"
+os.environ["MS_CLIENT_SECRET"] = "test-client-secret"
+os.environ["MS_TENANT"] = "common"
+os.environ["MS_REDIRECT_URI"] = "http://localhost:8000/api/v1/microsoft/callback"
 
 import pytest  # noqa: E402
 from alembic.config import Config  # noqa: E402
