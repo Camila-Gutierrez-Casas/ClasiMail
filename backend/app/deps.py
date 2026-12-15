@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Annotated
 
 import jwt
@@ -9,6 +10,7 @@ from app.db import get_db
 from app.ml.classifier import Classifier
 from app.models import User
 from app.security import decode_access_token
+from app.services.microsoft_graph import MicrosoftGraphService
 
 _bearer = HTTPBearer(auto_error=False)
 
@@ -32,6 +34,12 @@ def get_current_user(
 
 def get_classifier(request: Request) -> Classifier:
     return request.app.state.classifier
+
+
+@lru_cache
+def get_graph_service() -> MicrosoftGraphService:
+    # una sola instancia: reutiliza el cliente httpx en vez de abrir uno por petición
+    return MicrosoftGraphService()
 
 
 def require_role(*roles: str):

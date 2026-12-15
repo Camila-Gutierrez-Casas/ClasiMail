@@ -16,7 +16,7 @@ class Email(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     owner_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
-    linked_account_id: Mapped[int | None]  # la FK a linked_accounts se añade en T13
+    linked_account_id: Mapped[int | None] = mapped_column(ForeignKey("linked_accounts.id"))
     graph_message_id: Mapped[str | None]
     subject: Mapped[str]
     body: Mapped[str]

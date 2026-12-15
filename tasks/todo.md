@@ -229,7 +229,7 @@ Hecho: docs/SPEC.md aprobada (2026-12-02).
 
 ## T15: Endpoints de cuentas
 **Fase:** 4 · **Tamaño:** M · **Depende de:** T13, T14, T07 · **Spec:** §3.3
-**Descripción:** `GET /microsoft/connect`, `GET /microsoft/callback` (sin JWT, redirige a `/dashboard?linked=ok|error`), `GET /accounts` y `DELETE /accounts/{id}`. Límite de 3 cuentas activas, reactivación, revocación, refresh automático y desactivación si el refresh falla. Tests con fake de `MicrosoftGraphService` vía `dependency_overrides`.
+**Descripción:** `GET /microsoft/connect`, `GET /microsoft/callback` (sin JWT, redirige a `/usuario?linked=ok|error`; ver `docs/SPEC-callback-usuario.md`), `GET /accounts` y `DELETE /accounts/{id}`. Límite de 3 cuentas activas, reactivación, revocación, refresh automático y desactivación si el refresh falla. Tests con fake de `MicrosoftGraphService` vía `dependency_overrides`.
 **Criterios de aceptación:**
 - [ ] Callback con `state` inválido o expirado redirige con `linked=error` y no crea nada; el válido guarda tokens cifrados.
 - [ ] Vincular una cuarta cuenta activa devuelve 409; vincular de nuevo la misma la reactiva sin fila nueva.
