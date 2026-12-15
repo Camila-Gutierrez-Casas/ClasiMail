@@ -635,7 +635,7 @@ Convenciones:
 
 ## 18. Decisiones sobre las preguntas abiertas
 
-Aprobadas por la usuaria el 2026-12-02, que delegó en Claude elegir la mejor opción. Rige la propuesta de cada punto.
+Aprobadas por Camila el 2026-12-02, que delegó elegir la mejor opción. Rige la propuesta de cada punto.
 
 1. **Origen del dataset base CSV.** Decisión: dataset sintético en español escrito para el proyecto (`backend/data/base_dataset.csv`), con al menos 30 ejemplos por categoría y variedad de estilos. Nunca correos reales. Se crea al empezar el módulo `classifier`.
 2. **Datos de reentrenamiento.** ¿Solo correos corregidos (propuesta) o también las predicciones sin corregir?

@@ -1,11 +1,12 @@
 from typing import Annotated
 
 import jwt
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.ml.classifier import Classifier
 from app.models import User
 from app.security import decode_access_token
 
@@ -27,6 +28,10 @@ def get_current_user(
     if user is None:
         raise unauthorized
     return user  # el rol sale de la BD, no del token
+
+
+def get_classifier(request: Request) -> Classifier:
+    return request.app.state.classifier
 
 
 def require_role(*roles: str):

@@ -1,10 +1,23 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import auth
+from app.ml.classifier import Classifier
+from app.routers import auth, categories, emails
 
-app = FastAPI(title="ClasiMail")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    classifier = Classifier()
+    classifier.ensure_model_artifacts()
+    app.state.classifier = classifier
+    yield
+
+
+app = FastAPI(title="ClasiMail", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.FRONTEND_URL],
@@ -22,4 +35,6 @@ def health() -> dict[str, str]:
 
 
 api.include_router(auth.router)
+api.include_router(categories.router)
+api.include_router(emails.router)
 app.include_router(api)

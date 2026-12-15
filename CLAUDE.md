@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Normas y contexto para trabajar con el código de este repositorio.
 
 # ClasiMail
 
@@ -41,7 +41,7 @@ Invocar la skill **`ponytail`** en toda tarea de código (escribir, corregir, re
 - Las conversiones viven en `docs/md/`. Si un `.md` ya existe y el original no cambió, leer el `.md`.
 
 ### 1.4 Variables de entorno: prohibido leerlas
-- Claude **no lee** variables de entorno ni archivos `.env*` (bloqueado también en `.claude/settings.json`).
+- La IA **no lee** variables de entorno ni archivos `.env*` (bloqueado también en `.claude/settings.json`).
 - No ejecutar `env`, `printenv`, `set`, `Get-ChildItem env:` ni similares, ni imprimir secretos en logs o respuestas.
 - Sí se pueden referenciar por **nombre** en el código (`settings.DATABASE_URL`) y documentar en `.env.example` sin valores reales.
 - Si hace falta un valor, pedírselo a la usuaria.
