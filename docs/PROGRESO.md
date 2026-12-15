@@ -39,6 +39,8 @@
 
 - **2026-12-14 · Fase 4 — T13 Modelo linked_accounts y cifrado Fernet.** Modelo `LinkedAccount` (columnas de SPEC §4, único `uq_linked_accounts_user_email`), migración `0003` que crea la tabla y añade la FK `fk_emails_linked_account_id` desde `emails.linked_account_id`; `app/services/crypto.py` con `encrypt`/`decrypt` Fernet y `TOKEN_ENCRYPTION_KEY`, con errores claros que no muestran la clave ni encadenan la excepción original. `tests/conftest.py` fija una clave Fernet de prueba y las `MS_*` de prueba (las usa T14). Aprobada por la revisión Opus.
 
+- **2026-12-14 · Fase 4 — T14 MicrosoftGraphService (OAuth).** `app/services/microsoft_graph.py` con httpx, sin MSAL: `build_authorization_url` (tenant de `MS_TENANT`, por defecto `common`; scopes exactos `Mail.Read User.Read offline_access`; `prompt=select_account` para poder elegir otra cuenta), `exchange_code`, `refresh_token` (conserva el refresh token si Microsoft no lo rota) y `get_me` (`mail` o `userPrincipalName`, en minúsculas). El `state` es un JWT de 10 minutos con `sub` = usuario y `aud = ms_oauth`: un JWT de login no vale como state ni el state vale como token de login. Todo fallo HTTP o de red se convierte en `GraphError`, sin tokens ni secretos en el mensaje. 8 tests con `httpx.MockTransport`. Aprobada por la revisión Opus (tras un rechazo: el state servía como Bearer de login).
+
 ## En curso
 - Revisión de la fase 3 con la usuaria (probar `POST /emails/classify`).
 - Revisión de la fase 2 con la usuaria: añadir `JWT_SECRET` y `SEED_*` al `.env`, ejecutar el seed y repetir el checkpoint a mano.
